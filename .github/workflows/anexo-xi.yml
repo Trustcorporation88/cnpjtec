@@ -9,13 +9,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   baixar:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - name: Baixar o PDF oficial
         run: |
           curl -fsSL --retry 3 -A "Mozilla/5.0" -o Anexo_XI.pdf https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Anexo_XI.pdf
@@ -24,6 +25,17 @@ jobs:
           pdftotext -layout Anexo_XI.pdf Anexo_XI.txt
           pdfinfo Anexo_XI.pdf | grep -E "Pages|CreationDate|ModDate" || true
           wc -l Anexo_XI.txt
+      - name: Guardar o texto no branch
+        if: github.ref_name == 'anexo-xi-pdf'
+        run: |
+          mkdir -p servicos/anexo-xi
+          mv Anexo_XI.txt servicos/anexo-xi/
+          sha256sum Anexo_XI.pdf > servicos/anexo-xi/Anexo_XI.sha256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add servicos/anexo-xi
+          git diff --cached --quiet || git commit -m "dados: texto do Anexo XI oficial [skip ci]"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: anexo-xi
