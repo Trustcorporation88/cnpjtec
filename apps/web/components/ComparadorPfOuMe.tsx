@@ -22,9 +22,17 @@ function Linha({ rotulo, valor, destaque }: { rotulo: string; valor: string; des
 const ano = (mensal: string) => (Number(mensal) * 12).toFixed(2);
 
 /** Pessoa física com CNPJ técnico ou ME no Simples: quanto custa cada caminho por mês e no ano. */
-export function ComparadorPfOuMe({ profissoes, inicial }: { profissoes: Opcao[]; inicial: string }) {
+export function ComparadorPfOuMe({
+  profissoes,
+  inicial,
+  receitaInicial = "",
+}: {
+  profissoes: Opcao[];
+  inicial: string;
+  receitaInicial?: string;
+}) {
   const [profissao, setProfissao] = useState(inicial);
-  const [receita, setReceita] = useState("");
+  const [receita, setReceita] = useState(receitaInicial);
   const [despesas, setDespesas] = useState("");
   const [contador, setContador] = useState("400");
   const [iss, setIss] = useState("");

@@ -21,8 +21,9 @@ function Regra({ id }: { id: string }) {
   );
 }
 
-export default async function PaginaPfOuMe({ searchParams }: { searchParams: Promise<{ profissao?: string }> }) {
-  const { profissao } = await searchParams;
+export default async function PaginaPfOuMe({ searchParams }: { searchParams: Promise<{ profissao?: string; receita?: string }> }) {
+  const { profissao, receita } = await searchParams;
+  const receitaInicial = receita && /^\d{1,9}(\.\d{1,2})?$/.test(receita) ? receita.replace(".", ",") : "";
   const opcoes = profissoes.map((p) => ({ id: p.id, nome: p.nome }));
   const inicial = opcoes.some((o) => o.id === profissao) ? profissao! : "fisioterapeuta";
   return (
@@ -36,7 +37,7 @@ export default async function PaginaPfOuMe({ searchParams }: { searchParams: Pro
         imposto novo, ou abrir uma microempresa no Simples Nacional.
       </p>
 
-      <ComparadorPfOuMe profissoes={opcoes} inicial={inicial} />
+      <ComparadorPfOuMe profissoes={opcoes} inicial={inicial} receitaInicial={receitaInicial} />
 
       <section aria-labelledby="t-riscos-pf">
         <h2 id="t-riscos-pf">Os riscos de continuar pessoa física em 2027</h2>

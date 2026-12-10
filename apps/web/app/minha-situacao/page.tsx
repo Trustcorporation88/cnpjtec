@@ -1,3 +1,4 @@
+import { profissoes } from "@cnpjtec/regras/ocupacoes";
 import { RaioX } from "@/components/RaioX";
 import { lerPerfil } from "@/lib/perfis";
 import { configuracaoDoRadar, textoDoConsentimento } from "@/lib/radar";
@@ -13,5 +14,6 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
   const escolhido = lerPerfil(perfil);
   const config = configuracaoDoRadar();
   const radar = config ? { consentimento: textoDoConsentimento(config.controlador) } : null;
-  return <RaioX key={escolhido ?? "inicio"} ano={ANO_AVALIADO} radar={radar} perfil={escolhido} />;
+  const lista = profissoes.map((p) => ({ id: p.id, nome: p.nome })).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  return <RaioX key={escolhido ?? "inicio"} ano={ANO_AVALIADO} radar={radar} perfil={escolhido} profissoes={lista} />;
 }

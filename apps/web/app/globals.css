@@ -2204,3 +2204,14 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
   border-left: 4px solid var(--marca-bronze);
   background: var(--bronze-claro);
 }
+
+/* Questionário "Minha situação": bloco da profissão com registro em conselho. */
+.profissao-raio-x {
+  margin-block: 0 1.5rem;
+}
+
+.profissao-raio-x-valores {
+  display: grid;
+  gap: 0.25rem;
+  margin: 1rem 0 0.75rem;
+}
