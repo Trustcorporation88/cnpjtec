@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { z } from "zod";
 import {
+  aceitesDoSite,
   chamar,
   configuracaoDaConta,
   COOKIE_SESSAO,
@@ -10,6 +11,7 @@ import {
   novoToken,
   opcoesDoCookie,
   problema,
+  registrarAceites,
   VERSAO_CONSENTIMENTO_SITE,
 } from "@/lib/conta/servidor";
 import { criarLimite, normalizarContato } from "@/lib/radar";
@@ -34,10 +36,11 @@ export async function POST(request: Request): Promise<Response> {
   if (!telefone) return problema(400, "Celular inválido", "Digite o celular com DDD.");
 
   const token = novoToken();
+  const tokenHash = hashDoToken(token);
   const resultado = await chamar<{ ok: boolean; motivo?: string; nova?: boolean }>(config, "srv_entrar", {
     p_telefone: telefone,
     p_codigo_hash: hashDoCodigo(config, telefone, corpo.data.codigo),
-    p_token_hash: hashDoToken(token),
+    p_token_hash: tokenHash,
     p_consentimento: VERSAO_CONSENTIMENTO_SITE,
   });
   if (!resultado.ok) {
@@ -46,6 +49,7 @@ export async function POST(request: Request): Promise<Response> {
       : problema(400, "Código vencido", "Esse código venceu ou foi tentado vezes demais. Peça outro.");
   }
 
+  await registrarAceites(config, { tokenHash }, "site", aceitesDoSite(config));
   (await cookies()).set(COOKIE_SESSAO, token, opcoesDoCookie());
   return Response.json({ ok: true, nova: resultado.nova === true }, { headers: { "Cache-Control": "no-store" } });
 }

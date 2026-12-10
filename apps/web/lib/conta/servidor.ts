@@ -154,6 +154,47 @@ export function problema(status: number, titulo: string, detalhe: string): Respo
   );
 }
 
+export type TipoDeAceite = "uso_dos_dados" | "aviso_orientativo";
+export type Aceite = { tipo: TipoDeAceite; versao: string; texto: string };
+
+/** Aceites marcados ao entrar pelo site: uso dos dados e aviso orientativo, com o texto exato mostrado. */
+export function aceitesDoSite(config: ConfiguracaoDaConta): Aceite[] {
+  return [
+    { tipo: "uso_dos_dados", versao: VERSAO_CONSENTIMENTO_SITE, texto: textoDoConsentimentoDaConta(config) },
+    { tipo: "aviso_orientativo", versao: VERSAO_CONSENTIMENTO_SITE, texto: TEXTO_AVISO_ORIENTATIVO },
+  ];
+}
+
+/**
+ * Grava os aceites no registro (tabela privado.aceites). Não derruba a entrada se o banco falhar:
+ * a pessoa já marcou as caixas, então o erro só vai para o log.
+ */
+export async function registrarAceites(
+  config: ConfiguracaoDaConta,
+  quem: { tokenHash: string } | { telefone: string },
+  canal: "site" | "whatsapp",
+  aceites: Aceite[],
+  buscar: typeof fetch = fetch,
+): Promise<boolean> {
+  try {
+    await chamar<number>(
+      config,
+      "srv_registrar_aceites",
+      {
+        p_token_hash: "tokenHash" in quem ? quem.tokenHash : null,
+        p_telefone: "telefone" in quem ? quem.telefone : null,
+        p_canal: canal,
+        p_aceites: aceites,
+      },
+      buscar,
+    );
+    return true;
+  } catch (erro) {
+    console.error("conta: falha ao registrar aceites", erro instanceof Error ? erro.message : erro);
+    return false;
+  }
+}
+
 export function textoDoConsentimentoDaConta(config: ConfiguracaoDaConta): string {
   const quem = config.controladorNome
     ? `${config.controladorNome}, CNPJ ${config.controladorCnpj}`

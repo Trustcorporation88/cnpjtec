@@ -2,7 +2,13 @@ import { randomUUID } from "node:crypto";
 import type { Venda } from "@cnpjtec/motor-regras";
 import { lerXmlDaNota } from "../cofre/nfe";
 import type { DepsCaderno, VendaNova } from "../whatsapp/caderno";
-import { chamar, textoDoConsentimentoDaConta, VERSAO_CONSENTIMENTO_CONTA, type ConfiguracaoDaConta } from "./servidor";
+import {
+  chamar,
+  registrarAceites,
+  textoDoConsentimentoDaConta,
+  VERSAO_CONSENTIMENTO_CONTA,
+  type ConfiguracaoDaConta,
+} from "./servidor";
 
 /** Número do WhatsApp (55 + DDD + número) no formato da conta (+55...). Acrescenta o 9 quando o WhatsApp omite. */
 export function telefoneDaConta(numero: string | null): string | null {
@@ -13,13 +19,29 @@ export function telefoneDaConta(numero: string | null): string | null {
   return null;
 }
 
+/** Texto que o WhatsApp mostra antes de criar a conta (o mesmo que fica no registro de aceites). */
+export function consentimentoNoWhatsapp(config: ConfiguracaoDaConta): string {
+  return (
+    "Para guardar, eu crio uma conta no ProContador ligada a este WhatsApp. " +
+    textoDoConsentimentoDaConta(config).replace(/^Ao criar a conta, /, "Com ela, ")
+  );
+}
+
 export function depsDoCaderno(config: ConfiguracaoDaConta, site: string): DepsCaderno {
   return {
     async temConta(telefone) {
       return (await chamar<unknown>(config, "srv_wa_conta", { p_telefone: telefone })) !== null;
     },
     async criarConta(telefone) {
-      await chamar(config, "srv_wa_criar_conta", { p_telefone: telefone, p_consentimento: VERSAO_CONSENTIMENTO_CONTA });
+      const r = await chamar<{ nova?: boolean } | null>(config, "srv_wa_criar_conta", {
+        p_telefone: telefone,
+        p_consentimento: VERSAO_CONSENTIMENTO_CONTA,
+      });
+      if (r?.nova) {
+        await registrarAceites(config, { telefone }, "whatsapp", [
+          { tipo: "uso_dos_dados", versao: VERSAO_CONSENTIMENTO_CONTA, texto: consentimentoNoWhatsapp(config) },
+        ]);
+      }
     },
     async incluirVenda(telefone, venda: VendaNova) {
       await chamar(config, "srv_wa_venda_incluir", { p_telefone: telefone, p_venda: venda });
@@ -44,9 +66,7 @@ export function depsDoCaderno(config: ConfiguracaoDaConta, site: string): DepsCa
     },
     agora: () => new Date(),
     site,
-    consentimento:
-      "Para guardar, eu crio uma conta no ProContador ligada a este WhatsApp. " +
-      textoDoConsentimentoDaConta(config).replace(/^Ao criar a conta, /, "Com ela, "),
+    consentimento: consentimentoNoWhatsapp(config),
     novoId: () => randomUUID(),
   };
 }
