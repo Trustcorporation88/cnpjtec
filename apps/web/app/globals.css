@@ -1975,3 +1975,93 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
   font: inherit;
   font-size: 1.15rem;
 }
+
+/* Minha profissão pode ser MEI? */
+
+.resultado-mei-area {
+  margin-block: 1.25rem 2rem;
+}
+
+.resultado-mei {
+  margin-block: 1rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid #ddd6ca;
+  border-left-width: 6px;
+  border-radius: 6px;
+  background: var(--papel);
+}
+
+.resultado-mei-sim {
+  border-left-color: #0a6b36;
+}
+
+.resultado-mei-nao {
+  border-left-color: #a33a2a;
+}
+
+.resultado-mei-talvez {
+  border-left-color: var(--marca-bronze);
+}
+
+.resultado-mei-titulo {
+  margin: 0 0 0.6rem;
+  color: var(--marca-verde);
+  font-family: var(--placa);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.1;
+}
+
+.resultado-mei-nao .resultado-mei-titulo {
+  color: #8a2f21;
+}
+
+.resultado-mei-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.botao-contorno {
+  background: transparent;
+  border: 2px solid var(--marca-verde);
+  color: var(--marca-verde);
+}
+
+.ocupacoes {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ocupacoes li {
+  display: grid;
+  gap: 0.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eee8de;
+}
+
+.ocupacoes li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ocupacoes strong {
+  font-size: 1.125rem;
+}
+
+.ocupacoes span {
+  color: var(--apoio);
+  font-size: 0.9375rem;
+}
+
+.resultado-mei .lista-mei {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}

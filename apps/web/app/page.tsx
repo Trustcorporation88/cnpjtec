@@ -46,6 +46,7 @@ const PERFIS_DA_ABERTURA = [
 ] as const;
 
 const DUVIDAS = [
+  { pergunta: "Minha profissão pode ser MEI?", href: "/pode-ser-mei" },
   { pergunta: "Vou precisar de CNPJ técnico?", href: "/cnpj-tecnico" },
   { pergunta: "O MEI continua valendo para mim?", href: "/simulador" },
   { pergunta: "Quanto ainda posso faturar este ano?", href: "/limite" },
@@ -84,6 +85,12 @@ export default function Inicio() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/pode-ser-mei">
+                  <strong>Tenho profissão com conselho</strong>
+                  <span>Fisioterapeuta, psicólogo, advogado</span>
+                </Link>
+              </li>
             </ul>
             {linkWhatsapp && (
               <a className="botao-whatsapp" href={linkWhatsapp} target="_blank" rel="noopener">

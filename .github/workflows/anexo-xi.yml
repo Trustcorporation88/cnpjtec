@@ -1,44 +1,31 @@
 name: anexo-xi
 
-# Baixa o Anexo XI da Resolução CGSN 140 (ocupações permitidas ao MEI) do site da Receita
-# e guarda o PDF e o texto como artefato, para a tabela de ocupações do site.
+# Todo mês, baixa o Anexo XI da Resolução CGSN 140 (ocupações permitidas ao MEI) do site da Receita
+# e compara com a cópia usada no site (packages/regras/dados/ocupacoes-mei.json). Se o PDF mudou,
+# a execução falha com aviso: é hora de rodar servicos/anexo-xi/ler_anexo_xi.py de novo.
 
 on:
-  push:
-    branches: [anexo-xi-pdf]
+  schedule:
+    - cron: "17 11 3 * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  baixar:
+  conferir:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Baixar o PDF oficial
+      - name: Comparar o PDF oficial com a cópia do site
         run: |
           curl -fsSL --retry 3 -A "Mozilla/5.0" -o Anexo_XI.pdf https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Anexo_XI.pdf
-          sha256sum Anexo_XI.pdf
-          sudo apt-get install -y -qq poppler-utils >/dev/null
-          pdftotext -layout Anexo_XI.pdf Anexo_XI.txt
-          pdfinfo Anexo_XI.pdf | grep -E "Pages|CreationDate|ModDate" || true
-          wc -l Anexo_XI.txt
-      - name: Guardar o texto no branch
-        if: github.ref_name == 'anexo-xi-pdf'
-        run: |
-          mkdir -p servicos/anexo-xi
-          mv Anexo_XI.txt servicos/anexo-xi/
-          sha256sum Anexo_XI.pdf > servicos/anexo-xi/Anexo_XI.sha256
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add servicos/anexo-xi
-          git diff --cached --quiet || git commit -m "dados: texto do Anexo XI oficial [skip ci]"
-          git push
-      - uses: actions/upload-artifact@v4
-        with:
-          name: anexo-xi
-          path: |
-            Anexo_XI.pdf
-            Anexo_XI.txt
+          novo=$(sha256sum Anexo_XI.pdf | cut -d' ' -f1)
+          atual=$(python3 -c "import json;print(json.load(open('packages/regras/dados/ocupacoes-mei.json'))['sha256'])")
+          echo "PDF da Receita: $novo"
+          echo "Cópia do site:  $atual"
+          if [ "$novo" != "$atual" ]; then
+            echo "::error::O Anexo XI mudou no site da Receita. Atualize a lista de ocupações do MEI."
+            exit 1
+          fi

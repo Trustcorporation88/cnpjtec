@@ -1,6 +1,6 @@
 name: avaliar-assistente
 
-# Roda as 50 perguntas reais na assistente (modelo de verdade) e confere as respostas.
+# Roda a bateria de perguntas reais na assistente (modelo de verdade) e confere as respostas.
 # Precisa do segredo ANTHROPIC_API_KEY no repositório. Roda toda quarta e quando pedido.
 
 on:

@@ -64,13 +64,13 @@ export function normalizar(texto: string): string {
     .trim();
 }
 
-const PALAVRAS_VAZIAS = new Set([
+export const PALAVRAS_VAZIAS = new Set([
   "de", "da", "do", "das", "dos", "e", "em", "a", "o", "as", "os", "para", "com", "por", "no", "na",
   "nos", "nas", "um", "uma", "servico", "servicos", "eu", "faco", "trabalho", "sou", "presto", "meu", "minha",
 ]);
 
 /** Raiz grosseira para casar plural, singular e gênero: "cabeleireiras" ~ "cabeleireiros". */
-function raiz(palavra: string): string {
+export function raiz(palavra: string): string {
   if (palavra.length <= 4) return palavra;
   if (palavra.endsWith("coes")) palavra = `${palavra.slice(0, -4)}cao`;
   const singular = palavra.replace(/(oes|aes|ais|eis|res|s)$/, (m) => (m === "res" ? "r" : ""));
