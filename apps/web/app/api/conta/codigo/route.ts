@@ -13,7 +13,7 @@ import { configuracaoEvolution, enviarTexto } from "@/lib/whatsapp/evolution";
 export const dynamic = "force-dynamic";
 
 const porOrigem = criarLimite(6, 15 * 60 * 1000);
-const Pedido = z.object({ telefone: z.string().min(8).max(30), aceite: z.literal(true) }).strict();
+const Pedido = z.object({ telefone: z.string().min(8).max(30), aceite: z.literal(true), ciente: z.literal(true) }).strict();
 
 /** Envia pelo WhatsApp o código de 6 números para entrar. */
 export async function POST(request: Request): Promise<Response> {
@@ -28,7 +28,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!porOrigem(ip)) return problema(429, "Muitos pedidos", "Espere alguns minutos e tente de novo.");
 
   const corpo = Pedido.safeParse(await request.json().catch(() => null));
-  if (!corpo.success) return problema(400, "Pedido inválido", "Digite o celular e marque que concorda.");
+  if (!corpo.success) return problema(400, "Pedido inválido", "Digite o celular e marque as duas caixas de concordância.");
 
   const telefone = normalizarContato("whatsapp", corpo.data.telefone);
   if (!telefone) return problema(400, "Celular inválido", "Digite o celular com DDD. Exemplo: 14 99999 9999");

@@ -10,7 +10,7 @@ import {
   novoToken,
   opcoesDoCookie,
   problema,
-  VERSAO_CONSENTIMENTO_CONTA,
+  VERSAO_CONSENTIMENTO_SITE,
 } from "@/lib/conta/servidor";
 import { criarLimite, normalizarContato } from "@/lib/radar";
 
@@ -38,7 +38,7 @@ export async function POST(request: Request): Promise<Response> {
     p_telefone: telefone,
     p_codigo_hash: hashDoCodigo(config, telefone, corpo.data.codigo),
     p_token_hash: hashDoToken(token),
-    p_consentimento: VERSAO_CONSENTIMENTO_CONTA,
+    p_consentimento: VERSAO_CONSENTIMENTO_SITE,
   });
   if (!resultado.ok) {
     return resultado.motivo === "errado"
