@@ -2164,3 +2164,37 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
   color: var(--tinta);
   font-weight: 700;
 }
+
+/* Abas dos serviços novos no topo: aparecem quando há espaço; no celular estão no Menu. */
+.menu-atalho-novo {
+  display: none;
+}
+
+@media (min-width: 72rem) {
+  .menu-atalho-novo {
+    display: list-item;
+  }
+}
+
+.abas-novas {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.45rem 1rem 0.55rem;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.abas-novas a {
+  color: var(--papel);
+  text-decoration: underline;
+  text-decoration-color: var(--marca-bronze);
+  text-underline-offset: 0.3em;
+}
+
+@media (min-width: 72rem) {
+  .abas-novas {
+    display: none;
+  }
+}
