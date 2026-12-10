@@ -84,6 +84,18 @@ export default function Inicio() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/pode-ser-mei">
+                  <strong>Posso ser MEI?</strong>
+                  <span>Veja se a sua profissão está na lista</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/pf-ou-me">
+                  <strong>CNPJ técnico (PF) ou ME?</strong>
+                  <span>Para quem não pode ser MEI</span>
+                </Link>
+              </li>
             </ul>
             {linkWhatsapp && (
               <a className="botao-whatsapp" href={linkWhatsapp} target="_blank" rel="noopener">
