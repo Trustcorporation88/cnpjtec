@@ -47,6 +47,33 @@ export interface ParametrosDoMotor {
   icmsMei: { valor: DecimalTexto; regra: string };
   issMei: { valor: DecimalTexto; regra: string };
   simplesNacional?: Record<string, Partial<Record<"I" | "III", TabelaDoSimples>>> | undefined;
+  profissional?: ParametrosDoProfissional | undefined;
+}
+
+type ParametroComRegra = { valor: DecimalTexto; regra: string };
+
+/** Pessoa física com CNPJ técnico ou ME no Simples, para quem não pode ser MEI. */
+export interface ParametrosDoProfissional {
+  ano: string;
+  cbs: ParametroComRegra;
+  ibs: ParametroComRegra;
+  reducaoSaude: ParametroComRegra;
+  reducaoIntelectual: ParametroComRegra;
+  irpfMensal: {
+    regra: string;
+    faixas: { ate: DecimalTexto | null; aliquota: DecimalTexto; deduzir: DecimalTexto }[];
+    isentoAte: DecimalTexto;
+    reducaoMaxima: DecimalTexto;
+    reducaoAte: DecimalTexto;
+    reducaoA: DecimalTexto;
+    reducaoB: DecimalTexto;
+    /** Desconto simplificado mensal: usado no lugar das deduções quando é maior. */
+    descontoSimplificado: DecimalTexto;
+  };
+  inssAutonomo: { regra: string; aliquota: DecimalTexto; teto: DecimalTexto };
+  inssProLabore: ParametroComRegra;
+  fatorR: ParametroComRegra;
+  anexoV: { regra: string; faixas: { ate: DecimalTexto; aliquota: DecimalTexto; deduzir: DecimalTexto }[] };
 }
 
 export interface FaixaDoSimples {
