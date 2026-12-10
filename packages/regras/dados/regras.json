@@ -1,5 +1,5 @@
 {
-  "versao": "0.9.0",
+  "versao": "0.10.0",
   "atualizadoEm": "2026-12-10",
   "parametros": {
     "limiteMeiAnual": {
@@ -194,6 +194,99 @@
             }
           ]
         }
+      }
+    },
+    "profissional": {
+      "ano": "2027",
+      "cbs": {
+        "valor": "0.104",
+        "regra": "R51"
+      },
+      "ibs": {
+        "valor": "0.001",
+        "regra": "R51"
+      },
+      "reducaoSaude": {
+        "valor": "0.6",
+        "regra": "R48"
+      },
+      "reducaoIntelectual": {
+        "valor": "0.3",
+        "regra": "R49"
+      },
+      "irpfMensal": {
+        "regra": "R52",
+        "faixas": [
+          {
+            "ate": "2428.80",
+            "aliquota": "0",
+            "deduzir": "0"
+          },
+          {
+            "ate": "2826.65",
+            "aliquota": "0.075",
+            "deduzir": "182.16"
+          },
+          {
+            "ate": "3751.05",
+            "aliquota": "0.15",
+            "deduzir": "394.16"
+          },
+          {
+            "ate": "4664.68",
+            "aliquota": "0.225",
+            "deduzir": "675.49"
+          },
+          {
+            "ate": null,
+            "aliquota": "0.275",
+            "deduzir": "908.73"
+          }
+        ],
+        "isentoAte": "5000.00",
+        "reducaoMaxima": "312.89",
+        "reducaoAte": "7350.00",
+        "reducaoA": "978.62",
+        "reducaoB": "0.133145",
+        "descontoSimplificado": "607.20"
+      },
+      "inssAutonomo": {
+        "regra": "R53",
+        "aliquota": "0.20",
+        "teto": "8475.55"
+      },
+      "inssProLabore": {
+        "valor": "0.11",
+        "regra": "R55"
+      },
+      "fatorR": {
+        "valor": "0.28",
+        "regra": "R54"
+      },
+      "anexoV": {
+        "regra": "R54",
+        "faixas": [
+          {
+            "ate": "180000.00",
+            "aliquota": "0.155",
+            "deduzir": "0"
+          },
+          {
+            "ate": "360000.00",
+            "aliquota": "0.18",
+            "deduzir": "4500.00"
+          },
+          {
+            "ate": "720000.00",
+            "aliquota": "0.195",
+            "deduzir": "9900.00"
+          },
+          {
+            "ate": "1800000.00",
+            "aliquota": "0.205",
+            "deduzir": "17100.00"
+          }
+        ]
       }
     }
   },
@@ -835,6 +928,81 @@
       "vigenciaFim": null,
       "fonte": "LC 214/2025, arts. 21 e 26; Decreto 13.075/2026; LC 123/2006, art. 3º",
       "status": "EFEITO_FUTURO",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R51",
+      "trilhas": [
+        "B",
+        "E"
+      ],
+      "regra": "Em 2027 a CBS é cobrada a 10,4% (alíquota de referência de 10,5% fixada pelo Senado, menos 0,1 ponto da transição) e o IBS a 0,1%, antes das reduções por tipo de serviço.",
+      "vigenciaInicio": "2027-01-01",
+      "vigenciaFim": "2027-12-31",
+      "fonte": "LC 214/2025, arts. 344, 347 e 349; Projeto de Resolução do Senado 76/2026, aprovado em 9/12/2026 e à espera de promulgação",
+      "status": "A_CONFIRMAR",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R52",
+      "trilhas": [
+        "B",
+        "E"
+      ],
+      "regra": "Imposto de renda mensal da pessoa física (carnê-leão e pró-labore): tabela progressiva de 0% a 27,5% sobre o rendimento menos as deduções (ou o desconto simplificado de R$ 607,20, se for maior) e, depois, redução que zera o imposto de quem recebe até R$ 5.000 no mês e diminui até R$ 7.350 (R$ 978,62 menos 0,133145 vezes o rendimento).",
+      "vigenciaInicio": "2026-01-01",
+      "vigenciaFim": null,
+      "fonte": "Lei 11.482/2007, art. 1º (tabela e desconto simplificado da Lei 15.191/2025); Lei 9.250/1995, art. 3º-A, incluído pela Lei 15.270/2025",
+      "status": "EM_VIGOR",
+      "conferencia": "OFICIAL"
+    },
+    {
+      "id": "R53",
+      "trilhas": [
+        "B",
+        "E"
+      ],
+      "regra": "O autônomo (contribuinte individual) paga ao INSS 20% do que recebe, limitado ao teto. O teto é R$ 8.475,55 em 2026; o de 2027 sai em janeiro, e até lá o cálculo usa o de 2026.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "Lei 8.212/1991, art. 21; portaria interministerial de reajuste de 2026",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R54",
+      "trilhas": [
+        "E"
+      ],
+      "regra": "No Simples Nacional, fisioterapia, medicina, enfermagem, odontologia, psicologia, fonoaudiologia, terapia ocupacional, nutrição e arquitetura ficam no Anexo III quando a folha de salários, pró-labore incluído, é de pelo menos 28% da receita (fator R); abaixo disso, vão para o Anexo V, que começa em 15,5%.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "LC 123/2006, art. 18, §§ 5º-B, 5º-J e 5º-M, e Anexo V",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R55",
+      "trilhas": [
+        "E"
+      ],
+      "regra": "O dono que trabalha na própria ME recebe pró-labore, com INSS de 11% e imposto de renda pela tabela mensal. O lucro que sobra pode ser distribuído sem imposto de renda até R$ 50 mil por mês da mesma empresa; acima disso há retenção de 10%.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "Lei 8.212/1991, arts. 21 e 28; Lei 9.249/1995, art. 10, com a Lei 15.270/2025",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R56",
+      "trilhas": [
+        "B"
+      ],
+      "regra": "Médicos, dentistas, psicólogos, fisioterapeutas, fonoaudiólogos e terapeutas ocupacionais que atendem como pessoa física emitem os recibos só pelo Receita Saúde. Os recibos vão para a declaração pré-preenchida dos pacientes e são cruzados com o carnê-leão do profissional.",
+      "vigenciaInicio": "2025-01-01",
+      "vigenciaFim": null,
+      "fonte": "Instrução Normativa RFB 2.240/2024",
+      "status": "EM_VIGOR",
       "conferencia": "SECUNDARIA"
     }
   ]

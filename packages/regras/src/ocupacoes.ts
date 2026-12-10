@@ -41,6 +41,8 @@ const Profissao = z
     nome: z.string(),
     conselho: z.string(),
     categoria: CategoriaProfissao,
+    /** No Simples Nacional, a atividade vai para o Anexo III ou V conforme o fator R (R54). */
+    fatorR: z.literal(true).optional(),
     sinonimos: z.array(z.string().regex(/^[a-z ]+$/)).min(1),
   })
   .strict();

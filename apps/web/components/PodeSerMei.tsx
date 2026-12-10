@@ -144,8 +144,8 @@ export function PodeSerMei({ inicial = "" }: { inicial?: string }) {
               </li>
             </ul>
             <div className="resultado-mei-acoes">
-              <Link className="botao" href="/cnpj-tecnico">
-                Vou precisar de CNPJ técnico?
+              <Link className="botao" href={`/pf-ou-me?profissao=${p.id}`}>
+                Pessoa física ou ME: qual vale mais para mim?
               </Link>
               <Link className="botao botao-contorno" href="/ajuda">
                 Falar com um contador

@@ -2065,3 +2065,102 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
   margin: 0;
   padding-left: 1.1rem;
 }
+
+/* Pessoa física com CNPJ técnico ou ME */
+
+.formulario-pfme {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.formulario-pfme label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.formulario-pfme label > span {
+  font-weight: 700;
+}
+
+.formulario-pfme input,
+.formulario-pfme select {
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--marca-verde);
+  border-radius: 6px;
+  background: var(--papel);
+  font: inherit;
+}
+
+.formulario-pfme small {
+  color: var(--apoio);
+}
+
+.pfme-resultado {
+  margin-block: 1.5rem 2.5rem;
+}
+
+.pfme-veredito {
+  padding: 1rem 1.25rem;
+  border-left: 6px solid var(--marca-bronze);
+  background: var(--bronze-claro);
+  color: var(--marca-verde);
+  font-family: var(--placa);
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1.2;
+}
+
+.pfme-colunas {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+
+.pfme-caminho {
+  padding: 1rem 1.25rem;
+  border: 1px solid #ddd6ca;
+  border-radius: 6px;
+  background: var(--papel);
+}
+
+.pfme-melhor {
+  border: 2px solid #0a6b36;
+}
+
+.pfme-caminho h3 {
+  margin: 0 0 0.75rem;
+  color: var(--marca-verde);
+  font-size: 1.125rem;
+}
+
+.pfme-caminho dl {
+  margin: 0;
+}
+
+.conta-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid #eee8de;
+}
+
+.conta-linha dt {
+  color: var(--apoio);
+}
+
+.conta-linha dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.conta-total dt,
+.conta-total dd {
+  color: var(--tinta);
+  font-weight: 700;
+}

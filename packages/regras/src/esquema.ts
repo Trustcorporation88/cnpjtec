@@ -78,6 +78,41 @@ export const Parametros = z
         ),
       )
       .optional(),
+    /**
+     * Profissional que não pode ser MEI: pessoa física com CNPJ técnico ou microempresa no Simples.
+     * Valores do ano indicado em `ano`.
+     */
+    profissional: z
+      .object({
+        ano: z.string().regex(/^\d{4}$/),
+        cbs: Parametro,
+        ibs: Parametro,
+        reducaoSaude: Parametro,
+        reducaoIntelectual: Parametro,
+        irpfMensal: z
+          .object({
+            regra: z.string().regex(/^R\d{2}$/),
+            faixas: z.array(z.object({ ate: DecimalTexto.nullable(), aliquota: DecimalTexto, deduzir: DecimalTexto }).strict()).min(1),
+            isentoAte: DecimalTexto,
+            reducaoMaxima: DecimalTexto,
+            reducaoAte: DecimalTexto,
+            reducaoA: DecimalTexto,
+            reducaoB: DecimalTexto,
+            descontoSimplificado: DecimalTexto,
+          })
+          .strict(),
+        inssAutonomo: z.object({ regra: z.string().regex(/^R\d{2}$/), aliquota: DecimalTexto, teto: DecimalTexto }).strict(),
+        inssProLabore: Parametro,
+        fatorR: Parametro,
+        anexoV: z
+          .object({
+            regra: z.string().regex(/^R\d{2}$/),
+            faixas: z.array(z.object({ ate: DecimalTexto, aliquota: DecimalTexto, deduzir: DecimalTexto }).strict()).min(1),
+          })
+          .strict(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
