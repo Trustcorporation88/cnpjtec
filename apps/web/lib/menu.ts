@@ -5,6 +5,7 @@ export const GRUPOS_DO_MENU = [
     links: [
       { href: "/minha-situacao", texto: "Minha situação em 2027" },
       { href: "/pode-ser-mei", texto: "Minha profissão pode ser MEI?" },
+      { href: "/pf-ou-me", texto: "Pessoa física ou ME?" },
       { href: "/simulador", texto: "Comparar nano, MEI e empresa" },
       { href: "/limite", texto: "Meu limite do ano" },
       { href: "/sair-do-mei", texto: "Quanto custa sair do MEI" },

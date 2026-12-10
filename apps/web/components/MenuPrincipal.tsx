@@ -32,6 +32,8 @@ export function MenuPrincipal() {
         <li><Link href="/minha-situacao" aria-current={caminho === "/minha-situacao" ? "page" : undefined}>Minha situação</Link></li>
         <li><Link href="/assistente" aria-current={caminho === "/assistente" ? "page" : undefined}>Perguntar</Link></li>
         <li><Link href="/ajuda" aria-current={caminho === "/ajuda" ? "page" : undefined}>Contador</Link></li>
+        <li className="menu-atalho-novo"><Link href="/pode-ser-mei" aria-current={caminho === "/pode-ser-mei" ? "page" : undefined}>Pode ser MEI?</Link></li>
+        <li className="menu-atalho-novo"><Link href="/pf-ou-me" aria-current={caminho === "/pf-ou-me" ? "page" : undefined}>Pessoa física ou ME?</Link></li>
       </ul>
       <Link className="menu-entrar" href="/conta">Entrar</Link>
       <details className="menu-completo" ref={menu}>
