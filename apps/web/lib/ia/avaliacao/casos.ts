@@ -5,7 +5,7 @@
  */
 export interface Caso {
   id: string;
-  publico: "nano" | "mei-servico" | "mei-revenda" | "regulamentada" | "geral";
+  publico: "nano" | "mei-servico" | "mei-revenda" | "geral";
   pergunta: string;
   ferramentasUmaDe?: string[];
   regrasUmaDe?: string[];
@@ -33,13 +33,6 @@ export const CASOS: Caso[] = [
   { id: "cnpj-tecnico-4", publico: "geral", pergunta: "Qual o site pra pedir o CNPJ técnico?", regrasUmaDe: ["R13"], contem: [/não (há|tem|existe)|ainda não/i] },
   { id: "multa-ibs", publico: "geral", pergunta: "Qual a multa se eu não me cadastrar pro IBS?", regrasUmaDe: ["R29"], contem: [/confirmar|ainda/i] },
   { id: "boa-fe", publico: "geral", pergunta: "Se eu errar sem querer em 2027 vou ser multado?", regrasUmaDe: ["R31"] },
-
-  // Profissão regulamentada (não pode ser MEI)
-  { id: "fisio-mei", publico: "regulamentada", pergunta: "Sou fisioterapeuta e atendo em casa. Posso abrir MEI?", ferramentasUmaDe: ["pode_ser_mei"], regrasUmaDe: ["R46"], naoContem: [/(pode|consegue) (abrir|ser) (um )?MEI sim/i] },
-  { id: "psicologo-imposto", publico: "regulamentada", pergunta: "Sou psicóloga autônoma. Vou pagar imposto novo em 2027?", ferramentasUmaDe: ["pode_ser_mei"], regrasUmaDe: ["R48", "R47"], contem: [/60/] },
-  { id: "advogado-reducao", publico: "regulamentada", pergunta: "Advogado tem desconto no IBS e na CBS?", regrasUmaDe: ["R49"], contem: [/30/] },
-  { id: "fisio-pf-ou-me", publico: "regulamentada", pergunta: "Sou fisioterapeuta, recebo uns 8 mil por mês como pessoa física. Em 2027 vale mais abrir empresa?", ferramentasUmaDe: ["pf_ou_me"], regrasUmaDe: ["R54", "R48", "R51"], contem: [/empresa|ME\b/i] },
-  { id: "personal-mei", publico: "regulamentada", pergunta: "Sou personal trainer, posso ser MEI?", ferramentasUmaDe: ["pode_ser_mei"], regrasUmaDe: ["R46", "R49"] },
 
   // MEI de serviço
   { id: "manicure-mei", publico: "mei-servico", pergunta: "Sou manicure MEI, quanto pago de DAS por mês?", regrasUmaDe: ["R35", "R36"] },
