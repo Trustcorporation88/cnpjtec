@@ -6,11 +6,14 @@ import { medir } from "@/lib/medir";
 interface EstadoDaConta {
   disponivel: boolean;
   consentimento?: string;
+  aviso?: string;
   conta: { telefone: string } | null;
 }
 
+/** Depois de entrar, a pessoa vai para a página inicial, ou para a página de onde veio (menos a da conta). */
 function destinoSeguro(voltar: string | null): string {
-  return voltar && /^\/[A-Za-z0-9/_-]*$/.test(voltar) && !voltar.startsWith("//") ? voltar : "/conta";
+  const valido = voltar && /^\/[A-Za-z0-9/_-]*$/.test(voltar) && !voltar.startsWith("//");
+  return valido && voltar !== "/conta" ? voltar : "/";
 }
 
 async function detalheDoErro(r: Response): Promise<string> {
@@ -23,6 +26,7 @@ export function Entrar() {
   const [etapa, setEtapa] = useState<"celular" | "codigo">("celular");
   const [telefone, setTelefone] = useState("");
   const [aceite, setAceite] = useState(false);
+  const [ciente, setCiente] = useState(false);
   const [codigo, setCodigo] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
@@ -41,11 +45,12 @@ export function Entrar() {
     evento.preventDefault();
     setErro(null);
     if (!aceite) return setErro("Para criar a conta, marque que concorda com o uso dos dados.");
+    if (!ciente) return setErro("Para entrar, marque que entende que as informações são orientativas.");
     setEnviando(true);
     const r = await fetch("/api/conta/codigo", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ telefone, aceite: true }),
+      body: JSON.stringify({ telefone, aceite: true, ciente: true }),
     }).catch(() => null);
     setEnviando(false);
     if (!r) return setErro("Sem conexão. Confira a internet e tente de novo.");
@@ -105,6 +110,10 @@ export function Entrar() {
           <label className="aceite">
             <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} />
             <span>{estado.consentimento}</span>
+          </label>
+          <label className="aceite aceite-aviso">
+            <input type="checkbox" checked={ciente} onChange={(e) => setCiente(e.target.checked)} />
+            <span>{estado.aviso}</span>
           </label>
           {erro && <p className="erro" role="alert">{erro}</p>}
           <button type="submit" className="principal" disabled={enviando}>{enviando ? "Enviando…" : "Receber o código no WhatsApp"}</button>

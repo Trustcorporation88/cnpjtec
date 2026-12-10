@@ -7,6 +7,7 @@ import {
   mesmaOrigem,
   problema,
   sessaoDoPedido,
+  TEXTO_AVISO_ORIENTATIVO,
   textoDoConsentimentoDaConta,
 } from "@/lib/conta/servidor";
 
@@ -21,6 +22,7 @@ export async function GET(request: Request): Promise<Response> {
     {
       disponivel: true,
       consentimento: textoDoConsentimentoDaConta(config),
+      aviso: TEXTO_AVISO_ORIENTATIVO,
       conta: sessao ? { telefone: sessao.telefone, criadaEm: sessao.criadaEm } : null,
     },
     { headers: { "Cache-Control": "no-store" } },

@@ -7,6 +7,17 @@ import { createHash, createHmac, randomBytes, randomInt } from "node:crypto";
 
 export const COOKIE_SESSAO = "pc_sessao";
 export const VERSAO_CONSENTIMENTO_CONTA = "2026-11-14";
+
+/**
+ * Conta criada pelo site a partir de 10/12/2026: além do uso dos dados, a pessoa marca que leu o aviso
+ * de que as informações são orientativas (TEXTO_AVISO_ORIENTATIVO). Até 20 caracteres (coluna do banco).
+ */
+export const VERSAO_CONSENTIMENTO_SITE = "2026-12-10+aviso";
+
+export const TEXTO_AVISO_ORIENTATIVO =
+  "Entendo que as informações do ProContador são orientativas e não substituem um contador. " +
+  "Para ter certeza sobre o meu caso, devo procurar um contador. O ProContador não se responsabiliza " +
+  "por decisões ou ações tomadas com base nas informações do site.";
 const TRINTA_DIAS = 30 * 24 * 60 * 60;
 
 export interface ConfiguracaoDaConta {
