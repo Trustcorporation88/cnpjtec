@@ -1,5 +1,5 @@
 {
-  "versao": "0.10.0",
+  "versao": "0.11.0",
   "atualizadoEm": "2026-12-10",
   "parametros": {
     "limiteMeiAnual": {
@@ -287,7 +287,18 @@
             "deduzir": "17100.00"
           }
         ]
-      }
+      },
+      "issAutonomoMunicipal": [
+        {
+          "id": "bauru-sp",
+          "cidade": "Bauru",
+          "uf": "SP",
+          "regra": "R57",
+          "ano": "2026",
+          "valorTrimestral": "372.28",
+          "fonte": "Decreto Municipal 19.180/2025 (tabela do ISSQN de 2026, Anexo II, Tabela I) e Lei Municipal 7.138/2018"
+        }
+      ]
     }
   },
   "regras": [
@@ -1002,6 +1013,18 @@
       "vigenciaInicio": "2025-01-01",
       "vigenciaFim": null,
       "fonte": "Instrução Normativa RFB 2.240/2024",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R57",
+      "trilhas": [
+        "B"
+      ],
+      "regra": "Em Bauru (SP), o profissional autônomo pessoa física que presta o serviço pessoalmente paga o ISS em valor fixo por trimestre, igual para todos os itens da lista: R$ 372,28 em 2026. O valor é corrigido pelo IPCA no início de cada ano; o de 2027 ainda não foi publicado, e a conta usa o de 2026. Quem trabalha como empresa paga sobre o preço do serviço (2% a 5%) ou dentro do Simples Nacional.",
+      "vigenciaInicio": "2026-01-01",
+      "vigenciaFim": null,
+      "fonte": "Decreto Municipal 19.180, de 29/12/2025 (tabela do ISSQN de 2026); Lei Municipal 7.138/2018, Anexo I",
       "status": "EM_VIGOR",
       "conferencia": "SECUNDARIA"
     }

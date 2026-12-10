@@ -21,21 +21,42 @@ function Linha({ rotulo, valor, destaque }: { rotulo: string; valor: string; des
 
 const ano = (mensal: string) => (Number(mensal) * 12).toFixed(2);
 
+export interface CidadeComIss {
+  id: string;
+  cidade: string;
+  uf: string;
+  ano: string;
+  regra: string;
+  trimestral: string;
+  mensal: string;
+}
+
 /** Pessoa física com CNPJ técnico ou ME no Simples: quanto custa cada caminho por mês e no ano. */
 export function ComparadorPfOuMe({
   profissoes,
   inicial,
   receitaInicial = "",
+  cidades = [],
 }: {
   profissoes: Opcao[];
   inicial: string;
   receitaInicial?: string;
+  /** Cidades com ISS fixo de autônomo conhecido (valor por mês, já dividido do trimestre). */
+  cidades?: CidadeComIss[];
 }) {
   const [profissao, setProfissao] = useState(inicial);
   const [receita, setReceita] = useState(receitaInicial);
   const [despesas, setDespesas] = useState("");
   const [contador, setContador] = useState("400");
   const [iss, setIss] = useState("");
+  const [cidade, setCidade] = useState("");
+  const cidadeEscolhida = cidades.find((c) => c.id === cidade);
+
+  function escolherCidade(id: string) {
+    setCidade(id);
+    const c = cidades.find((x) => x.id === id);
+    setIss(c ? c.mensal.replace(".", ",") : "");
+  }
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [r, setR] = useState<RespostaPfOuMe | null>(null);
@@ -98,6 +119,28 @@ export function ComparadorPfOuMe({
           <input inputMode="decimal" value={contador} onChange={(e) => setContador(e.target.value)} />
           <small>Coloque o valor que te cobraram. R$ 400 é só um ponto de partida.</small>
         </label>
+        {cidades.length > 0 && (
+          <label>
+            <span>Cidade onde você atende</span>
+            <select value={cidade} onChange={(e) => escolherCidade(e.target.value)}>
+              <option value="">Outra cidade</option>
+              {cidades.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.cidade} ({c.uf})
+                </option>
+              ))}
+            </select>
+            {cidadeEscolhida && (
+              <small>
+                Em {cidadeEscolhida.cidade}, o autônomo paga ISS fixo de {mostrarValor(cidadeEscolhida.trimestral)} por
+                trimestre ({cidadeEscolhida.ano}), cerca de {mostrarValor(cidadeEscolhida.mensal)} por mês.{" "}
+                <a className="ref" href={`#regra-${cidadeEscolhida.regra}`}>
+                  (regra {cidadeEscolhida.regra})
+                </a>
+              </small>
+            )}
+          </label>
+        )}
         <label>
           <span>ISS fixo de autônomo da sua cidade, por mês (se souber)</span>
           <input inputMode="decimal" placeholder="0" value={iss} onChange={(e) => setIss(e.target.value)} />
