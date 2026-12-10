@@ -1,0 +1,31 @@
+name: anexo-xi
+
+# Todo mês, baixa o Anexo XI da Resolução CGSN 140 (ocupações permitidas ao MEI) do site da Receita
+# e compara com a cópia usada no site (packages/regras/dados/ocupacoes-mei.json). Se o PDF mudou,
+# a execução falha com aviso: é hora de rodar servicos/anexo-xi/ler_anexo_xi.py de novo.
+
+on:
+  schedule:
+    - cron: "17 11 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar o PDF oficial com a cópia do site
+        run: |
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o Anexo_XI.pdf https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Anexo_XI.pdf
+          novo=$(sha256sum Anexo_XI.pdf | cut -d' ' -f1)
+          atual=$(python3 -c "import json;print(json.load(open('packages/regras/dados/ocupacoes-mei.json'))['sha256'])")
+          echo "PDF da Receita: $novo"
+          echo "Cópia do site:  $atual"
+          if [ "$novo" != "$atual" ]; then
+            echo "::error::O Anexo XI mudou no site da Receita. Atualize a lista de ocupações do MEI."
+            exit 1
+          fi
