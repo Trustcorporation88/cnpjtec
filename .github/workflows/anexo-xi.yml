@@ -1,0 +1,32 @@
+name: anexo-xi
+
+# Baixa o Anexo XI da Resolução CGSN 140 (ocupações permitidas ao MEI) do site da Receita
+# e guarda o PDF e o texto como artefato, para a tabela de ocupações do site.
+
+on:
+  push:
+    branches: [anexo-xi-pdf]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baixar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o PDF oficial
+        run: |
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o Anexo_XI.pdf https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Anexo_XI.pdf
+          sha256sum Anexo_XI.pdf
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          pdftotext -layout Anexo_XI.pdf Anexo_XI.txt
+          pdfinfo Anexo_XI.pdf | grep -E "Pages|CreationDate|ModDate" || true
+          wc -l Anexo_XI.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anexo-xi
+          path: |
+            Anexo_XI.pdf
+            Anexo_XI.txt
