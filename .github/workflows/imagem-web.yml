@@ -42,3 +42,19 @@ jobs:
             ghcr.io/trustcorporation88/cnpjtec-web:${{ github.sha }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
+      # Sobe a versão nova no Railway (serviço web, produção). Precisa do segredo RAILWAY_TOKEN:
+      # um token do projeto cnpjtec, criado no Railway em Project Settings > Tokens.
+      - name: Publicar no Railway
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ]; then
+            echo "::warning::Sem o segredo RAILWAY_TOKEN: a imagem foi montada, mas o Railway não foi avisado."
+            exit 0
+          fi
+          resposta=$(curl -fsS https://backboard.railway.com/graphql/v2 \
+            -H "Project-Access-Token: $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"query":"mutation { serviceInstanceRedeploy(environmentId: \"da911ab1-55aa-4d73-a13c-615cbb18b51a\", serviceId: \"2827543d-497f-4bc3-86f8-5c37d5ca57d1\") }"}')
+          echo "$resposta"
+          echo "$resposta" | grep -q '"serviceInstanceRedeploy":true'
