@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { baseDeRegras } from "@cnpjtec/regras";
 import { profissoes } from "@cnpjtec/regras/ocupacoes";
-import { ComparadorPfOuMe } from "@/components/ComparadorPfOuMe";
+import { ComparadorPfOuMe, type CidadeComIss } from "@/components/ComparadorPfOuMe";
 import { Fontes } from "@/components/Fontes";
 import { citar } from "@/lib/regras-tela";
 
@@ -13,6 +13,20 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+/** ISS fixo de autônomo por cidade, da base de regras (valor por trimestre dividido por 3). */
+function cidadesComIss(): CidadeComIss[] {
+  const lista = baseDeRegras.parametros.profissional?.issAutonomoMunicipal ?? [];
+  return lista.map((c) => ({
+    id: c.id,
+    cidade: c.cidade,
+    uf: c.uf,
+    ano: c.ano,
+    regra: c.regra,
+    trimestral: c.valorTrimestral,
+    mensal: (Math.round((Number(c.valorTrimestral) / 3) * 100) / 100).toFixed(2),
+  }));
+}
+
 function Regra({ id }: { id: string }) {
   return (
     <a className="ref" href={`#regra-${id}`}>
@@ -21,8 +35,9 @@ function Regra({ id }: { id: string }) {
   );
 }
 
-export default async function PaginaPfOuMe({ searchParams }: { searchParams: Promise<{ profissao?: string }> }) {
-  const { profissao } = await searchParams;
+export default async function PaginaPfOuMe({ searchParams }: { searchParams: Promise<{ profissao?: string; receita?: string }> }) {
+  const { profissao, receita } = await searchParams;
+  const receitaInicial = receita && /^\d{1,9}(\.\d{1,2})?$/.test(receita) ? receita.replace(".", ",") : "";
   const opcoes = profissoes.map((p) => ({ id: p.id, nome: p.nome }));
   const inicial = opcoes.some((o) => o.id === profissao) ? profissao! : "fisioterapeuta";
   return (
@@ -36,7 +51,7 @@ export default async function PaginaPfOuMe({ searchParams }: { searchParams: Pro
         imposto novo, ou abrir uma microempresa no Simples Nacional.
       </p>
 
-      <ComparadorPfOuMe profissoes={opcoes} inicial={inicial} />
+      <ComparadorPfOuMe profissoes={opcoes} inicial={inicial} receitaInicial={receitaInicial} cidades={cidadesComIss()} />
 
       <section aria-labelledby="t-riscos-pf">
         <h2 id="t-riscos-pf">Os riscos de continuar pessoa física em 2027</h2>
@@ -90,7 +105,7 @@ export default async function PaginaPfOuMe({ searchParams }: { searchParams: Pro
         </ul>
       </section>
 
-      <Fontes regras={citar(["R11", "R29", "R47", "R48", "R49", "R50", "R51", "R52", "R53", "R54", "R55", "R56"])} versao={baseDeRegras.versao} />
+      <Fontes regras={citar(["R11", "R29", "R47", "R48", "R49", "R50", "R51", "R52", "R53", "R54", "R55", "R56", "R57"])} versao={baseDeRegras.versao} />
     </article>
   );
 }

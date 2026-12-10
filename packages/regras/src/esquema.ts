@@ -110,6 +110,22 @@ export const Parametros = z
             faixas: z.array(z.object({ ate: DecimalTexto, aliquota: DecimalTexto, deduzir: DecimalTexto }).strict()).min(1),
           })
           .strict(),
+        /** ISS fixo do profissional autônomo pessoa física, por cidade (valor por trimestre). */
+        issAutonomoMunicipal: z
+          .array(
+            z
+              .object({
+                id: z.string().regex(/^[a-z0-9-]+$/),
+                cidade: z.string().min(2),
+                uf: z.string().regex(/^[A-Z]{2}$/),
+                regra: z.string().regex(/^R\d{2}$/),
+                ano: z.string().regex(/^\d{4}$/),
+                valorTrimestral: DecimalTexto,
+                fonte: z.string().min(5),
+              })
+              .strict(),
+          )
+          .optional(),
       })
       .strict()
       .optional(),

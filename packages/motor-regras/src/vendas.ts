@@ -94,3 +94,41 @@ export function resumirVendas(vendas: Venda[], ano: number): ResumoDeVendas {
     regrasAplicadas: ["R33"],
   };
 }
+
+export interface NotaMensalConsolidada {
+  ano: number;
+  mes: number;
+  /** Último dia para emitir a nota do mês (AAAA-MM-DD). */
+  prazo: string;
+  /** Vendas a pessoa física sem CNPJ, que podem ir numa nota só por mês (R43). */
+  pessoaFisica: TotaisDeVendas;
+  /** Vendas a empresa: cada uma continua com a sua nota. */
+  empresa: TotaisDeVendas;
+  regrasAplicadas: string[];
+}
+
+/**
+ * Resumo de um mês para a nota mensal consolidada do MEI (Resolução CGSN 196/2026): junta as vendas
+ * a pessoa física, separando mercadoria (nota de produto) e serviço (nota de serviço). As vendas a
+ * empresa ficam de fora, porque continuam pedindo uma nota para cada venda.
+ */
+export function notaMensalConsolidada(vendas: Venda[], ano: number, mes: number): NotaMensalConsolidada {
+  if (!Number.isInteger(mes) || mes < 1 || mes > 12) throw new PerfilInvalido("Mês inválido.");
+  resumirVendas(vendas, ano); // valida datas, tipos e valores de todas as vendas
+  const pf: { valor: Decimal; tipo: TipoDeVenda; empresa: boolean }[] = [];
+  const pj: { valor: Decimal; tipo: TipoDeVenda; empresa: boolean }[] = [];
+  for (const v of vendas) {
+    const d = dataValida(v.data);
+    if (!d || d.ano !== ano || d.mes !== mes) continue;
+    (v.compradorTemCnpj ? pj : pf).push({ valor: new Decimal(v.valor), tipo: v.tipo, empresa: v.compradorTemCnpj });
+  }
+  const ultimoDia = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+  return {
+    ano,
+    mes,
+    prazo: `${ano}-${String(mes).padStart(2, "0")}-${String(ultimoDia).padStart(2, "0")}`,
+    pessoaFisica: totais(pf),
+    empresa: totais(pj),
+    regrasAplicadas: ["R43", "R44", "R45"],
+  };
+}

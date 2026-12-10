@@ -15,6 +15,7 @@ export const GRUPOS_DO_MENU = [
     titulo: "Dia a dia",
     links: [
       { href: "/caderno", texto: "Caderno de vendas" },
+      { href: "/nota-mensal", texto: "Nota mensal do MEI" },
       { href: "/das", texto: "Guia do MEI (DAS)" },
       { href: "/declaracao", texto: "Declaração anual do MEI" },
       { href: "/nota-de-servico", texto: "Códigos da nota de serviço" },

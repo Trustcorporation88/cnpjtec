@@ -7,6 +7,7 @@ import type { DadosDoRadar } from "./Radar";
 import { Resultado } from "./Resultado";
 import { medir } from "@/lib/medir";
 import { PERFIS, type Perfil } from "@/lib/perfis";
+import { ProfissaoNoRaioX } from "./ProfissaoNoRaioX";
 
 type TipoAtividade =
   | "transporte_passageiros"
@@ -23,7 +24,14 @@ interface Estado {
   valores: Partial<Record<TipoAtividade, string>>;
   uf: string;
   inscricaoEstadual?: SimNao;
+  /** Profissão com registro em conselho (fisioterapeuta, psicólogo...): não entra no MEI. */
+  conselho?: boolean;
+  profissao?: string;
+  valorProfissao?: string;
 }
+
+/** Profissões regulamentadas (id e nome), vindas da base de regras. */
+export type ProfissaoDoRaioX = { id: string; nome: string };
 
 const ATIVIDADES: { tipo: TipoAtividade; rotulo: string; exemplo?: string; nome: string; dica: string }[] = [
   {
@@ -70,6 +78,8 @@ type Passo =
   | { id: "temMei" }
   | { id: "tipos" }
   | { id: "valor"; tipo: TipoAtividade }
+  | { id: "profissao" }
+  | { id: "valorProfissao" }
   | { id: "uf" }
   | { id: "inscricao" };
 
@@ -77,6 +87,7 @@ function passosPara(estado: Estado): Passo[] {
   const passos: Passo[] = [{ id: "vinculo" }];
   if (estado.vinculo !== "conta_propria") return passos;
   passos.push({ id: "temMei" }, { id: "tipos" });
+  if (estado.conselho) passos.push({ id: "profissao" }, { id: "valorProfissao" });
   for (const tipo of estado.tipos) passos.push({ id: "valor", tipo });
   passos.push({ id: "uf" });
   if (estado.temMei === "sim" && estado.tipos.includes("revenda_mercadoria") && estado.uf === "SP") {
@@ -98,12 +109,23 @@ function estadoInicial(perfil?: Perfil): Estado {
   return { ...base, ...p, tipos: [...p.tipos] };
 }
 
-export function RaioX({ ano, radar, perfil }: { ano: number; radar: DadosDoRadar | null; perfil?: Perfil | undefined }) {
+export function RaioX({
+  ano,
+  radar,
+  perfil,
+  profissoes = [],
+}: {
+  ano: number;
+  radar: DadosDoRadar | null;
+  perfil?: Perfil | undefined;
+  profissoes?: ProfissaoDoRaioX[];
+}) {
   const [estado, setEstado] = useState<Estado>(() => estadoInicial(perfil));
   const [indice, setIndice] = useState(perfil ? PERFIS[perfil].passo : 0);
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [resposta, setResposta] = useState<RespostaDoRaioX | null>(null);
+  const [soProfissao, setSoProfissao] = useState(false);
   const titulo = useRef<HTMLHeadingElement>(null);
 
   const passos = useMemo(() => passosPara(estado), [estado]);
@@ -123,7 +145,13 @@ export function RaioX({ ano, radar, perfil }: { ano: number; radar: DadosDoRadar
       case "temMei":
         return estado.temMei ? null : "Escolha uma das opções.";
       case "tipos":
-        return estado.tipos.length > 0 ? null : "Marque pelo menos uma opção.";
+        return estado.tipos.length > 0 || estado.conselho ? null : "Marque pelo menos uma opção.";
+      case "profissao":
+        return estado.profissao ? null : "Escolha a sua profissão.";
+      case "valorProfissao":
+        return lerValor(estado.valorProfissao ?? "") === null
+          ? "Digite um valor em reais, só com números. Exemplo: 8000"
+          : null;
       case "valor":
         return lerValor(estado.valores[passo.tipo] ?? "") === null
           ? "Digite um valor em reais, só com números. Exemplo: 2500"
@@ -136,6 +164,12 @@ export function RaioX({ ano, radar, perfil }: { ano: number; radar: DadosDoRadar
   }
 
   async function enviar() {
+    if (estado.conselho && estado.tipos.length === 0) {
+      medir("raio_x_concluido");
+      setSoProfissao(true);
+      requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+      return;
+    }
     setEnviando(true);
     setErro(null);
     try {
@@ -185,12 +219,41 @@ export function RaioX({ ano, radar, perfil }: { ano: number; radar: DadosDoRadar
 
   function recomecar() {
     setResposta(null);
+    setSoProfissao(false);
     setEstado({ tipos: [], valores: {}, uf: "SP" });
     irPara(0);
   }
 
+  const profissaoEscolhida = estado.conselho ? profissoes.find((p) => p.id === estado.profissao) : undefined;
+  const blocoDaProfissao = profissaoEscolhida ? (
+    <ProfissaoNoRaioX
+      profissao={profissaoEscolhida}
+      receitaMensal={lerValor(estado.valorProfissao ?? "") ?? "0"}
+      temMei={estado.temMei}
+      temOutrasAtividades={estado.tipos.length > 0}
+    />
+  ) : null;
+
+  if (soProfissao && blocoDaProfissao) {
+    return (
+      <div className="pergunta">
+        {blocoDaProfissao}
+        <div className="acoes">
+          <button type="button" className="secundario" onClick={recomecar}>
+            Responder de novo
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (resposta) {
-    return <Resultado resposta={resposta} aoRecomecar={recomecar} radar={radar} uf={estado.uf} />;
+    return (
+      <>
+        {blocoDaProfissao}
+        <Resultado resposta={resposta} aoRecomecar={recomecar} radar={radar} uf={estado.uf} />
+      </>
+    );
   }
 
   const atividade = passo.id === "valor" ? ATIVIDADES.find((a) => a.tipo === passo.tipo) : undefined;
@@ -215,6 +278,8 @@ export function RaioX({ ano, radar, perfil }: { ano: number; radar: DadosDoRadar
             {passo.id === "temMei" && "Você tem MEI?"}
             {passo.id === "tipos" && "O que você faz para ganhar dinheiro?"}
             {passo.id === "valor" && `Quanto você recebe por mês com ${atividade?.nome}, em média?`}
+            {passo.id === "profissao" && "Qual é a sua profissão?"}
+            {passo.id === "valorProfissao" && "Quanto você recebe por mês com a sua profissão, em média?"}
             {passo.id === "uf" && "Em que estado você trabalha?"}
             {passo.id === "inscricao" && "O seu MEI tem inscrição estadual?"}
           </h1>
@@ -282,6 +347,16 @@ export function RaioX({ ano, radar, perfil }: { ano: number; radar: DadosDoRadar
                   {...(a.exemplo ? { exemplo: a.exemplo } : {})}
                 />
               ))}
+              {profissoes.length > 0 && (
+                <Opcao
+                  tipo="checkbox"
+                  nome="tipos"
+                  marcado={estado.conselho === true}
+                  aoMarcar={() => setEstado({ ...estado, conselho: !estado.conselho })}
+                  rotulo="Trabalho numa profissão com registro em conselho"
+                  exemplo="Fisioterapeuta, psicólogo, dentista, advogado, contador, engenheiro e outras"
+                />
+              )}
             </div>
           </>
         )}
@@ -304,6 +379,43 @@ export function RaioX({ ano, radar, perfil }: { ano: number; radar: DadosDoRadar
                     valores: { ...estado.valores, [atividade.tipo]: e.target.value },
                   })
                 }
+              />
+              <span>por mês</span>
+            </label>
+          </>
+        )}
+
+        {passo.id === "profissao" && (
+          <label className="campo-uf">
+            <span className="dica">Essas profissões não entram no MEI. Mostramos o caminho certo para a sua.</span>
+            <select
+              value={estado.profissao ?? ""}
+              onChange={(e) => setEstado({ ...estado, profissao: e.target.value })}
+            >
+              <option value="" disabled>
+                Escolha a profissão
+              </option>
+              {profissoes.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.nome}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+
+        {passo.id === "valorProfissao" && (
+          <>
+            <p className="dica">Coloque tudo o que entra com a profissão, antes de tirar os gastos.</p>
+            <label className="campo-valor">
+              <span aria-hidden="true">R$</span>
+              <input
+                inputMode="decimal"
+                autoComplete="off"
+                aria-label="Valor por mês com a profissão, em reais"
+                placeholder="0"
+                value={estado.valorProfissao ?? ""}
+                onChange={(e) => setEstado({ ...estado, valorProfissao: e.target.value })}
               />
               <span>por mês</span>
             </label>

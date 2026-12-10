@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  aceitesDoSite,
   chamar,
   configuracaoDaConta,
   ErroDeSessao,
@@ -8,6 +9,7 @@ import {
   mesmaOrigem,
   novoCodigo,
   novoToken,
+  registrarAceites,
   textoDoConsentimentoDaConta,
   tokenDoPedido,
 } from "./servidor";
@@ -69,5 +71,35 @@ describe("chamar", () => {
     const [url, init] = buscar.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://x.supabase.co/rest/v1/rpc/srv_vendas");
     expect(JSON.parse(String(init.body)).p_chave).toBe("s".repeat(48));
+  });
+});
+
+describe("registro de aceites", () => {
+  const config = configuracaoDaConta(env)!;
+
+  it("o site registra os dois textos que a pessoa marcou", () => {
+    const aceites = aceitesDoSite(config);
+    expect(aceites.map((a) => a.tipo)).toEqual(["uso_dos_dados", "aviso_orientativo"]);
+    expect(aceites[0]!.texto).toBe(textoDoConsentimentoDaConta(config));
+    expect(aceites[1]!.texto).toContain("não substituem um contador");
+    expect(aceites.every((a) => a.versao.length <= 40)).toBe(true);
+  });
+
+  it("manda sessão, canal e textos para o banco", async () => {
+    const buscar = vi.fn(async () => new Response("2", { status: 200 }));
+    expect(await registrarAceites(config, { tokenHash: "abc" }, "site", aceitesDoSite(config), buscar)).toBe(true);
+    const [url, init] = buscar.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("https://x.supabase.co/rest/v1/rpc/srv_registrar_aceites");
+    const corpo = JSON.parse(String(init.body));
+    expect(corpo).toMatchObject({ p_token_hash: "abc", p_telefone: null, p_canal: "site" });
+    expect(corpo.p_aceites).toHaveLength(2);
+  });
+
+  it("se o banco falhar, não derruba a entrada", async () => {
+    const erro = vi.spyOn(console, "error").mockImplementation(() => {});
+    const buscar = vi.fn(async () => new Response("erro", { status: 500 }));
+    expect(await registrarAceites(config, { telefone: "+5514999999999" }, "whatsapp", [], buscar)).toBe(false);
+    expect(erro).toHaveBeenCalled();
+    erro.mockRestore();
   });
 });
