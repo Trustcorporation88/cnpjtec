@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { lerValor } from "@/lib/dinheiro";
 import type { RespostaDoRaioX } from "@/lib/respostas";
@@ -284,10 +283,6 @@ export function RaioX({ ano, radar, perfil }: { ano: number; radar: DadosDoRadar
                 />
               ))}
             </div>
-            <p className="dica">
-              Profissional de saúde ou com conselho (fisioterapeuta, psicólogo, advogado)? Essas profissões não podem
-              ser MEI. <Link href="/pode-ser-mei">Veja o que vale para você</Link>.
-            </p>
           </>
         )}
 

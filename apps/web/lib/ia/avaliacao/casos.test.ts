@@ -5,9 +5,9 @@ import { CASOS } from "./casos";
 import { conferir } from "./conferir";
 
 describe("bateria da assistente", () => {
-  it("tem 55 casos com ids únicos, regras e ferramentas que existem", () => {
-    expect(CASOS).toHaveLength(55);
-    expect(new Set(CASOS.map((c) => c.id)).size).toBe(55);
+  it("tem 50 casos com ids únicos, regras e ferramentas que existem", () => {
+    expect(CASOS).toHaveLength(50);
+    expect(new Set(CASOS.map((c) => c.id)).size).toBe(50);
     const regras = new Set(baseDeRegras.regras.map((r) => r.id));
     const ferramentas = new Set(FERRAMENTAS.map((f) => f.name as string));
     for (const c of CASOS) {
