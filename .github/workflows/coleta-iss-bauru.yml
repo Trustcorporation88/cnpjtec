@@ -1,0 +1,30 @@
+name: coleta-iss-bauru
+# Temporário: baixa a tabela oficial do ISSQN de Bauru (PDF) e grava o texto no ramo, para conferência.
+on:
+  push:
+    branches: [coleta-iss-bauru]
+    paths: [.github/workflows/coleta-iss-bauru.yml]
+permissions:
+  contents: write
+jobs:
+  coletar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y poppler-utils >/dev/null
+      - name: Baixar
+        run: |
+          mkdir -p servicos/iss-bauru
+          for ano in 2025 2026; do
+            curl -fsSL --retry 3 -A "Mozilla/5.0" -o servicos/iss-bauru/issqn_$ano.pdf \
+              https://www2.bauru.sp.gov.br/arquivos/arquivos_site/sec_financas/tabela_issqn/issqn_$ano.pdf || echo "falhou $ano"
+            [ -f servicos/iss-bauru/issqn_$ano.pdf ] && pdftotext -layout servicos/iss-bauru/issqn_$ano.pdf servicos/iss-bauru/issqn_$ano.txt
+            [ -f servicos/iss-bauru/issqn_$ano.pdf ] && sha256sum servicos/iss-bauru/issqn_$ano.pdf >> servicos/iss-bauru/sha256.txt
+          done
+          rm -f servicos/iss-bauru/*.pdf
+          ls -la servicos/iss-bauru
+      - name: Gravar
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add servicos/iss-bauru && git commit -m "Texto da tabela do ISSQN de Bauru" && git push
