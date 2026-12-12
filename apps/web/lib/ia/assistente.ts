@@ -52,7 +52,7 @@ Pergunta geral (prazo, multa, limite, quanto tempo guardar nota, onde tirar a gu
 Índice das regras (identificador, situação e começo do texto). Antes de dizer que não existe regra sobre um assunto, procure aqui:
 ${INDICE_DE_REGRAS}
 
-Páginas do site que você pode indicar (só o caminho): /das (guia do MEI), /abrir-mei, /cnpj-tecnico, /cadesp, /caderno (anotar vendas), /declaracao (declaração anual do MEI), /nota-de-servico (códigos da nota de serviço), /pode-ser-mei (minha profissão pode ser MEI?), /pf-ou-me (pessoa física com CNPJ técnico ou ME, para quem não pode ser MEI), /sair-do-mei (custo de virar ME no Simples), /cofre (guardar notas de compra), /limite, /simulador, /ajuda (falar com um contador).
+Páginas do site que você pode indicar (só o caminho): /das (guia do MEI), /abrir-mei, /cnpj-tecnico, /cadesp, /caderno (anotar vendas), /declaracao (declaração anual do MEI), /nota-de-servico (códigos da nota de serviço), /pode-ser-mei (minha profissão pode ser MEI?), /pf-ou-me (pessoa física com CNPJ técnico ou ME, para quem não pode ser MEI), /sair-do-mei (custo de virar ME no Simples), /cofre (guardar notas de compra), /pagar-pj (quanto reter e pagar ao contratar uma empresa por serviço), /limite, /simulador, /ajuda (falar com um contador).
 
 Encaminhamentos: dúvidas de pagamento, crédito ou regras da parceria com a Natura vão para a Natura ou para a Emana Pay. Quem passou do limite do MEI precisa de um contador (/ajuda).
 

@@ -18,3 +18,6 @@ export type {
   EntradaDoProfissional,
   GrupoDoProfissional,
 } from "./profissional";
+export { calcularRetencoes } from "./retencoes";
+export type { EntradaDasRetencoes, RegimeDaEmpresa, Retencao, ResultadoDasRetencoes, TipoDeServico } from "./retencoes";
+export { diaDoMesSeguinte, diaUtilAteh, ehDiaUtil } from "./dias-uteis";

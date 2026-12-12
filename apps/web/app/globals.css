@@ -2118,6 +2118,23 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
   color: var(--apoio);
 }
 
+.formulario-pfme label.marcar {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.formulario-pfme label.marcar input {
+  min-height: auto;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+}
+
+.formulario-pfme label.marcar > span {
+  font-weight: 400;
+}
+
 .pfme-resultado {
   margin-block: 1.5rem 2.5rem;
 }

@@ -40,6 +40,25 @@ describe("base de regras", () => {
     for (const id of referencias) expect(incertas.has(id)).toBe(false);
   });
 
+  it("parâmetros de retenção apontam para regras existentes e não pendentes", () => {
+    const r = baseDeRegras.parametros.retencoes;
+    expect(r).toBeDefined();
+    const incertas = new Set(regrasIncertas().map((x) => x.id));
+    const referencias = [
+      r!.irrfProfissional.regra,
+      r!.irrfLimpezaSeguranca.regra,
+      r!.irrfDispensaAte.regra,
+      ...Object.values(r!.contribuicoesFederais).map((x) => x.regra),
+      r!.contribuicoesDispensaAte.regra,
+      r!.inssCessao.regra,
+      r!.cppMei.regra,
+    ];
+    for (const id of referencias) {
+      expect(() => buscarRegra(id)).not.toThrow();
+      expect(incertas.has(id)).toBe(false);
+    }
+  });
+
   it("parâmetro estimado fica marcado como estimativa", () => {
     expect(buscarRegra(baseDeRegras.parametros.salarioMinimo["2027"]!.regra).status).toBe("ESTIMATIVA");
   });

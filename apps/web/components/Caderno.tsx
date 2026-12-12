@@ -365,10 +365,30 @@ export function Caderno() {
         </div>
       </section>
 
+      {vendasDoAno.some((v) => v.tipo === "servico" && v.compradorTemCnpj) && (
+        <section aria-labelledby="t-servico-empresa">
+          <h2 id="t-servico-empresa">Vendeu serviço para empresa?</h2>
+          <ul className="lista-mei">
+            <li>
+              O cliente não deve descontar imposto de renda nem os 4,65% de CSLL, Cofins e PIS do seu pagamento. Como
+              MEI, você recebe o valor cheio da nota. Se descontarem, mostre que a nota diz que você é optante do
+              Simples Nacional. <a className="ref" href="#regra-R61">(regra R61)</a>
+            </li>
+            <li>
+              Em hidráulica, eletricidade, pintura, alvenaria, carpintaria e conserto de veículos, a empresa que te
+              contrata paga 20% de INSS por conta dela, sem tirar do seu valor. <a className="ref" href="#regra-R63">(regra R63)</a>
+            </li>
+            <li>
+              Algumas cidades mandam o cliente reter o ISS. Confira na prefeitura. <a className="ref" href="#regra-R64">(regra R64)</a>
+            </li>
+          </ul>
+        </section>
+      )}
+
       <details className="fontes">
         <summary>De onde tiramos isso</summary>
         <ul>
-          {(["R33", "R34"] as const).map((id) => {
+          {(["R33", "R34", "R61", "R63", "R64"] as const).map((id) => {
             const r = baseDeRegras.regras.find((x) => x.id === id)!;
             return (
               <li key={id} id={`regra-${id}`}>
