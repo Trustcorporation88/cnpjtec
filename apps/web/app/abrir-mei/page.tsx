@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buscarRegra } from "@cnpjtec/regras";
+import { situacaoDaRegra } from "@cnpjtec/conteudo";
 
 export const metadata: Metadata = {
   title: "Como abrir um MEI | ProContador",
@@ -84,7 +85,7 @@ export default function PaginaAbrirMei() {
         <ul>
           <li id="regra-R14">
             <p><strong>Regra R14.</strong> {limite.regra}</p>
-            <p className="fonte">Fonte: {limite.fonte}. Em conferência pelo contador.</p>
+            <p className="fonte">Fonte: {limite.fonte}. {situacaoDaRegra("R14")}</p>
           </li>
           <li>
             <p>Requisitos, documentos e gratuidade: <a href={SERVICO} target="_blank" rel="noopener noreferrer">Cadastrar Microempreendedor Individual (gov.br)</a> e <a href={PERGUNTAS} target="_blank" rel="noopener noreferrer">Perguntas frequentes do Portal do Empreendedor</a>. Consultados em 14/11/2026.</p>

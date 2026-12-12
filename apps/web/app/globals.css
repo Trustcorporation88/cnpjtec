@@ -2186,6 +2186,17 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
   white-space: nowrap;
 }
 
+/* No celular, "Minha situação" fica no alto. A partir de 56rem ela já aparece nos atalhos do menu. */
+.abas-novas .aba-situacao {
+  font-weight: 600;
+}
+
+@media (min-width: 56rem) {
+  .abas-novas .aba-situacao {
+    display: none;
+  }
+}
+
 .abas-novas a {
   color: var(--papel);
   text-decoration: underline;
@@ -2239,4 +2250,14 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
   padding: 0.75rem 1rem;
   border-left: 4px solid var(--marca-bronze);
   background: var(--papel);
+}
+
+/* Resultado do Raio-X: o que fazer separado por data. */
+.bloco-quando h3 {
+  margin-block: 1rem 0.25rem;
+  font-size: 1.05rem;
+}
+
+.proximos-passos .lista a {
+  font-weight: 500;
 }

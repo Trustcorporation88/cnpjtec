@@ -2,10 +2,71 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { carregarDoAparelho, juntarCadernos, lerCaderno, type Caderno } from "@/lib/caderno";
+import { mostrarValor } from "@/lib/dinheiro";
+import { montarPainel, type PainelDoMes } from "@/lib/painel";
 
 interface Conta {
   telefone: string;
   criadaEm: string;
+}
+
+function hojeEmBrasilia(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+}
+
+function dataBr(iso: string): string {
+  return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+}
+
+/** Os três números que o MEI precisa ver no mês: limite, guia e declaração. */
+function Painel({ painel }: { painel: PainelDoMes }) {
+  const { limite, das, declaracao } = painel;
+  return (
+    <section className="painel-mes" aria-labelledby="t-painel">
+      <h2 id="t-painel">Seu mês</h2>
+      <dl className="conta">
+        <div>
+          <dt>Limite do MEI em {limite?.ano ?? "este ano"}</dt>
+          <dd>
+            {limite ? (
+              <>
+                {mostrarValor(limite.realizado)} de {mostrarValor(limite.limite)} ({limite.percentualUsado}% usado,{" "}
+                <Link href="/caderno">pelo seu caderno</Link>)
+              </>
+            ) : (
+              <>
+                Ainda sem vendas anotadas neste ano. <Link href="/caderno">Anote no caderno</Link> para acompanhar.
+              </>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Próxima guia do MEI (DAS)</dt>
+          <dd>
+            A de {das.competencia} vence em {dataBr(das.vencimento)}. <Link href="/das">Ver como gerar</Link>{" "}
+            <a className="ref" href="#painel-fontes">(regra {das.regra})</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Declaração anual de {declaracao.anoCalendario}</dt>
+          <dd>
+            {declaracao.situacao === "ano_em_curso"
+              ? `Abre em janeiro e vai até ${dataBr(declaracao.prazo)}.`
+              : declaracao.situacao === "no_prazo"
+                ? `Entregue até ${dataBr(declaracao.prazo)}.`
+                : `O prazo acabou em ${dataBr(declaracao.prazo)}. Entregue o quanto antes.`}{" "}
+            <Link href="/declaracao">Ver os valores</Link>{" "}
+            <a className="ref" href="#painel-fontes">(regra {declaracao.regra})</a>
+          </dd>
+        </div>
+      </dl>
+      <p className="fonte" id="painel-fontes">
+        Valores e prazos tirados da base de regras do ProContador (regras {limite?.regra ?? "R14"}, {das.regra} e{" "}
+        {declaracao.regra}).
+      </p>
+    </section>
+  );
 }
 
 function mostrarTelefone(t: string): string {
@@ -17,6 +78,24 @@ export function MinhaConta() {
   const [conta, setConta] = useState<Conta | null | undefined>(undefined);
   const [confirmando, setConfirmando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const [painel, setPainel] = useState<PainelDoMes | null>(null);
+
+  useEffect(() => {
+    // O painel lê o caderno do aparelho e o da nuvem, sem gravar nada.
+    const hoje = hojeEmBrasilia();
+    const local = carregarDoAparelho();
+    const mostrar = (c: Caderno) => {
+      try {
+        setPainel(montarPainel(c.vendas, hoje));
+      } catch {
+        setPainel(null);
+      }
+    };
+    mostrar(local);
+    fetch("/api/caderno", { cache: "no-store" })
+      .then(async (r) => (r.ok ? mostrar(juntarCadernos(lerCaderno(await r.text()).caderno, local)) : undefined))
+      .catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     fetch("/api/conta", { cache: "no-store" })
@@ -50,6 +129,8 @@ export function MinhaConta() {
         Celular {mostrarTelefone(conta.telefone)}, conta criada em{" "}
         {new Date(conta.criadaEm).toLocaleDateString("pt-BR")}.
       </p>
+
+      {painel && <Painel painel={painel} />}
 
       <section aria-labelledby="t-servicos">
         <h2 id="t-servicos">O que fica guardado</h2>

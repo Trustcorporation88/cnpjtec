@@ -266,9 +266,11 @@ export function RaioX({
           muda para você. É de graça e não precisa de cadastro.
         </p>
       )}
+      {/* O total muda conforme as respostas, então mostramos só o número e avisamos a última. */}
       <p className="progresso">
-        Pergunta {indice + 1}
-        {estado.vinculo === "conta_propria" ? ` de ${passos.length}` : ""}
+        {ultimo && !(passo.id === "uf" && estado.temMei === "sim" && estado.tipos.includes("revenda_mercadoria"))
+          ? "Última pergunta"
+          : `Pergunta ${indice + 1}`}
       </p>
 
       <fieldset aria-describedby={erro ? "erro" : undefined}>

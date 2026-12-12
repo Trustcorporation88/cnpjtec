@@ -88,7 +88,8 @@ export function Assistente() {
       <h1>Pergunte do seu jeito</h1>
       <p className="resumo">
         Conte o que você faz e quanto ganha, ou pergunte o que quiser sobre MEI, CNPJ técnico e nota fiscal. As respostas
-        vêm das regras conferidas do ProContador. Não mande senha, CPF nem número de cartão.
+        vêm das regras do ProContador, e cada uma mostra se já foi confirmada na lei. Não mande senha, CPF nem número
+        de cartão.
       </p>
       <div className="mensagens" aria-live="polite">
         {mensagens.map((m, i) => (

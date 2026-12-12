@@ -1,7 +1,16 @@
 import { classificar, type Perfil } from "@cnpjtec/motor-regras";
 import { baseDeRegras, buscarRegra } from "@cnpjtec/regras";
 import { describe, expect, it } from "vitest";
-import { montarDiagnostico, textoDaPendencia, textoDaTrilha, textoDoAlerta } from "./index";
+import {
+  conferenciaDaRegra,
+  dataPorExtenso,
+  montarDiagnostico,
+  rotuloDaRegra,
+  separarPorQuando,
+  textoDaPendencia,
+  textoDaTrilha,
+  textoDoAlerta,
+} from "./index";
 
 const parametros = baseDeRegras.parametros;
 const pf = (extra: Partial<Perfil> & Pick<Perfil, "atividades">): Perfil => ({
@@ -142,5 +151,76 @@ describe("diagnóstico", () => {
     const textos = d.fazerAgora.map((f) => f.texto);
     expect(new Set(textos).size).toBe(textos.length);
     expect(d.titulo).toBe("Você é MEI, presta serviço e vende produtos.");
+  });
+
+  describe("situação de cada regra", () => {
+    const futura = baseDeRegras.regras.find(
+      (r) => r.status === "EFEITO_FUTURO" && r.vigenciaInicio && r.vigenciaInicio > "2026-12-12",
+    );
+
+    it("escreve a data por extenso", () => {
+      expect(dataPorExtenso("2027-01-01")).toBe("1º de janeiro de 2027");
+      expect(dataPorExtenso("2026-08-28")).toBe("28 de agosto de 2026");
+    });
+
+    it("mostra a data de início da regra que ainda vai valer, tirada da base", () => {
+      expect(futura).toBeDefined();
+      const rotulo = rotuloDaRegra(futura!.id, new Date(2026, 11, 12));
+      expect(rotulo).toBe(`Vale a partir de ${dataPorExtenso(futura!.vigenciaInicio!)}`);
+      expect(rotulo).not.toContain("data indicada");
+    });
+
+    it("não diz que vai valer quando a data de início já passou", () => {
+      const rotulo = rotuloDaRegra(futura!.id, new Date(2099, 0, 1));
+      expect(rotulo).not.toContain("Vale a partir de");
+    });
+
+    it("separa regra confirmada na lei de regra que espera o contador", () => {
+      const oficial = baseDeRegras.regras.find((r) => r.conferencia === "OFICIAL")!;
+      const secundaria = baseDeRegras.regras.find((r) => r.conferencia === "SECUNDARIA")!;
+      expect(conferenciaDaRegra(oficial.id)).toBe("Confirmada no texto oficial da lei.");
+      expect(conferenciaDaRegra(secundaria.id)).toBe("Aguardando a conferência do contador.");
+    });
+
+    it("nenhum texto de situação usa travessão", () => {
+      for (const r of baseDeRegras.regras) {
+        expect(rotuloDaRegra(r.id) + conferenciaDaRegra(r.id)).not.toMatch(/[\u2013\u2014]/);
+      }
+    });
+  });
+
+  describe("o que fazer, separado por data", () => {
+    const hoje = new Date(2026, 11, 12);
+    const futura = baseDeRegras.regras.find(
+      (r) => r.status === "EFEITO_FUTURO" && r.vigenciaInicio && r.vigenciaInicio > "2026-12-12",
+    )!;
+    const jaVale = baseDeRegras.regras.find((r) => r.status === "EM_VIGOR")!;
+
+    it("põe primeiro o que já vale e depois cada data futura", () => {
+      const grupos = separarPorQuando(
+        [
+          { texto: "depois", regra: futura.id },
+          { texto: "já", regra: jaVale.id },
+          { texto: "sem regra" },
+        ],
+        hoje,
+      );
+      expect(grupos.map((g) => g.titulo)).toEqual([
+        "Agora",
+        `A partir de ${dataPorExtenso(futura.vigenciaInicio!)}`,
+      ]);
+      expect(grupos[0]!.frases.map((f) => f.texto)).toEqual(["já", "sem regra"]);
+    });
+
+    it("não perde nenhuma frase do diagnóstico", () => {
+      const d = montarDiagnostico(
+        classificar(
+          pf({ temMei: true, atividades: [{ tipo: "revenda_mercadoria", receitaBrutaAnual: "42000" }] }),
+          parametros,
+        ),
+      );
+      const grupos = separarPorQuando(d.fazerAgora, hoje);
+      expect(grupos.flatMap((g) => g.frases)).toHaveLength(d.fazerAgora.length);
+    });
   });
 });

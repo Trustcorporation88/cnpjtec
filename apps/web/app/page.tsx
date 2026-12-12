@@ -192,8 +192,8 @@ export default function Inicio() {
               <dd>Cada orientação aponta a regra e a lei de onde saiu, como a Lei Complementar 214/2025. Nada de achismo.</dd>
             </div>
             <div>
-              <dt>Revisado por contador</dt>
-              <dd>As regras passam pela conferência de um contador com registro no CRC.</dd>
+              <dt>Você vê o que já foi conferido</dt>
+              <dd>Cada regra diz se já foi confirmada no texto oficial da lei ou se ainda aguarda a conferência de um contador com registro no CRC.</dd>
             </div>
             <div>
               <dt>Tabelas oficiais da Receita</dt>

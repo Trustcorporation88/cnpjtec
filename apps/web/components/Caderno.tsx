@@ -3,6 +3,7 @@
 import { resumirVendas } from "@cnpjtec/motor-regras";
 import { medirCaderno } from "@/lib/caderno-limite";
 import { baseDeRegras } from "@cnpjtec/regras";
+import { situacaoDaRegra } from "@cnpjtec/conteudo";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { lerValor, mostrarValor } from "@/lib/dinheiro";
@@ -372,7 +373,7 @@ export function Caderno() {
             return (
               <li key={id} id={`regra-${id}`}>
                 <p><strong>Regra {id}.</strong> {r.regra}</p>
-                <p className="fonte">Fonte: {r.fonte}. Em conferência pelo contador.</p>
+                <p className="fonte">Fonte: {r.fonte}. {situacaoDaRegra(id)}</p>
               </li>
             );
           })}

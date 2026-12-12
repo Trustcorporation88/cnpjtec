@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { somar } from "@/lib/cofre/valores";
 import { mostrarValor } from "@/lib/dinheiro";
+import { situacaoDaRegra } from "@cnpjtec/conteudo";
 
 export interface NotaGuardada {
   id: string;
@@ -290,7 +291,7 @@ export function Cofre() {
 
       <details className="fontes" id="regra-R22">
         <summary>De onde tiramos isso</summary>
-        <p><strong>Regra R22.</strong> O MEI deve guardar as notas fiscais de compra e de venda por cinco anos. Fonte: Portal do Empreendedor. Em conferência pelo contador.</p>
+        <p><strong>Regra R22.</strong> O MEI deve guardar as notas fiscais de compra e de venda por cinco anos. Fonte: Portal do Empreendedor. {situacaoDaRegra("R22")}</p>
         <p>
           O selo ICMS-ST só repete o que está escrito na nota do fornecedor. Se o ICMS do seu produto já foi pago por
           substituição tributária depende do produto e da lei de São Paulo, e isso ainda está sendo conferido
