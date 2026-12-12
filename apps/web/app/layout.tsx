@@ -38,7 +38,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             </Link>
             <MenuPrincipal />
           </div>
-          <nav className="abas-novas" aria-label="Serviços novos">
+          <nav className="abas-novas" aria-label="Atalhos">
+            <Link className="aba-situacao" href="/minha-situacao">Minha situação</Link>
             <Link href="/pode-ser-mei">Minha profissão pode ser MEI?</Link>
             <Link href="/pf-ou-me">Pessoa física ou ME?</Link>
           </nav>

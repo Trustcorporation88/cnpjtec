@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { separarPorQuando } from "@cnpjtec/conteudo";
 import { mostrarValor } from "@/lib/dinheiro";
 import type { RespostaDoRaioX } from "@/lib/respostas";
 import { Radar, type DadosDoRadar } from "./Radar";
@@ -33,6 +34,54 @@ function Lista({ frases, classe }: { frases: Frase[]; classe: string }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+interface Passo {
+  href: string;
+  texto: string;
+}
+
+/** Caminhos que fazem sentido para esta situação, do mais útil para o menos. */
+function proximosPassos(trilhas: string[], fazerAgora: Frase[], fora: boolean): Passo[] {
+  const meiSimples = trilhas.includes("C_MEI_SERVICO") || trilhas.includes("D_MEI_REVENDA");
+  const pessoaFisica = trilhas.includes("A_NANO") || trilhas.includes("B_PF_CONTRIBUINTE");
+  const passos: Passo[] = [];
+  if (meiSimples) passos.push({ href: "/caderno", texto: "Abrir o caderno de vendas" });
+  if (!fora) passos.push({ href: "/limite", texto: "Medir o meu limite mês a mês" });
+  if (pessoaFisica) passos.push({ href: "/simulador", texto: "Comparar nano, MEI e CNPJ técnico" });
+  if (trilhas.includes("B_PF_CONTRIBUINTE")) passos.push({ href: "/cnpj-tecnico", texto: "Ver o caminho do CNPJ técnico" });
+  if (fazerAgora.some((f) => f.regra === "R23" || f.regra === "R24" || f.regra === "R25")) {
+    passos.push({ href: "/cadesp", texto: "Ver como tirar a inscrição estadual" });
+  }
+  if (meiSimples) passos.push({ href: "/das", texto: "Ver como gerar a guia do MEI" });
+  if (trilhas.includes("D_MEI_REVENDA")) passos.push({ href: "/cofre", texto: "Guardar as notas de compra no cofre" });
+  if (pessoaFisica) passos.push({ href: "/abrir-mei", texto: "Ver como abrir um MEI, se valer a pena" });
+  return passos;
+}
+
+/** Um botão para o passo principal e os outros como links simples, para não competir com ele. */
+function ProximosPassos({ passos }: { passos: Passo[] }) {
+  const [principal, ...outros] = passos;
+  if (!principal) return null;
+  return (
+    <section className="proximos-passos" aria-labelledby="t-proximos">
+      <h2 id="t-proximos">Próximo passo</h2>
+      <p>
+        <Link className="botao" href={principal.href}>
+          {principal.texto}
+        </Link>
+      </p>
+      {outros.length > 0 && (
+        <ul className="lista">
+          {outros.map((p) => (
+            <li key={p.href}>
+              <Link href={p.href}>{p.texto}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 
@@ -96,8 +145,13 @@ export function Resultado({
       )}
 
       <section aria-labelledby="t-agora">
-        <h2 id="t-agora">Faça agora</h2>
-        <Lista frases={d.fazerAgora} classe="lista fazer" />
+        <h2 id="t-agora">O que fazer</h2>
+        {separarPorQuando(d.fazerAgora).map((grupo, i) => (
+          <div key={grupo.titulo} className="bloco-quando">
+            <h3 id={`t-quando-${i}`}>{grupo.titulo}</h3>
+            <Lista frases={grupo.frases} classe="lista fazer" />
+          </div>
+        ))}
       </section>
 
       {d.naoPrecisa.length > 0 && (
@@ -115,69 +169,7 @@ export function Resultado({
         </section>
       )}
 
-      {!fora && (
-        <p>
-          <Link className="botao" href="/limite">
-            Medir o meu limite mês a mês
-          </Link>
-        </p>
-      )}
-
-      {(d.trilhas.includes("A_NANO") || d.trilhas.includes("B_PF_CONTRIBUINTE")) && (
-        <p>
-          <Link className="botao" href="/simulador">
-            Comparar nano, MEI e CNPJ técnico
-          </Link>
-        </p>
-      )}
-
-      {d.trilhas.includes("B_PF_CONTRIBUINTE") && (
-        <p>
-          <Link className="botao" href="/cnpj-tecnico">
-            Ver o caminho do CNPJ técnico
-          </Link>
-        </p>
-      )}
-
-      {d.fazerAgora.some((f) => f.regra === "R23" || f.regra === "R24" || f.regra === "R25") && (
-        <p>
-          <Link className="botao" href="/cadesp">
-            Ver como tirar a inscrição estadual
-          </Link>
-        </p>
-      )}
-
-      {(d.trilhas.includes("C_MEI_SERVICO") || d.trilhas.includes("D_MEI_REVENDA")) && (
-        <p>
-          <Link className="botao" href="/caderno">
-            Abrir o caderno de vendas
-          </Link>
-        </p>
-      )}
-
-      {(d.trilhas.includes("C_MEI_SERVICO") || d.trilhas.includes("D_MEI_REVENDA")) && (
-        <p>
-          <Link className="botao" href="/das">
-            Ver como gerar a guia do MEI
-          </Link>
-        </p>
-      )}
-
-      {d.trilhas.includes("D_MEI_REVENDA") && (
-        <p>
-          <Link className="botao" href="/cofre">
-            Guardar as notas de compra no cofre
-          </Link>
-        </p>
-      )}
-
-      {(d.trilhas.includes("A_NANO") || d.trilhas.includes("B_PF_CONTRIBUINTE")) && (
-        <p>
-          <Link className="botao" href="/abrir-mei">
-            Ver como abrir um MEI, se valer a pena
-          </Link>
-        </p>
-      )}
+      <ProximosPassos passos={proximosPassos(d.trilhas, d.fazerAgora, fora)} />
 
       {radar && d.trilhas.includes("B_PF_CONTRIBUINTE") && (
         <Radar dados={radar} trilha="B_PF_CONTRIBUINTE" uf={uf} />
@@ -205,7 +197,7 @@ export function Resultado({
                 <strong>Regra {r.id}.</strong> {r.regra}
               </p>
               <p className="fonte">
-                Fonte: {r.fonte}. {r.rotuloDoStatus}.{r.emRevisao ? " Em conferência pelo contador." : ""}
+                Fonte: {r.fonte}. {r.situacao}
               </p>
             </li>
           ))}

@@ -12,7 +12,7 @@ export function Fontes({ regras, versao }: { regras: RegraNaTela[]; versao?: str
               <strong>Regra {r.id}.</strong> {r.regra}
             </p>
             <p className="fonte">
-              Fonte: {r.fonte}. {r.rotuloDoStatus}.{r.emRevisao ? " Em conferência pelo contador." : ""}
+              Fonte: {r.fonte}. {r.situacao}
             </p>
           </li>
         ))}

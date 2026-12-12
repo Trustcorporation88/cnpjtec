@@ -178,9 +178,9 @@ export const textoDaLacuna: Record<Lacuna, string> = {
 
 export const rotuloDoStatus: Record<string, string> = {
   EM_VIGOR: "Já vale",
-  EFEITO_FUTURO: "Vale a partir da data indicada",
+  EFEITO_FUTURO: "Vale a partir da data da regra",
   PENDENTE: "Ainda sem definição",
   ANUNCIADO: "Anunciado, sem norma publicada",
-  A_CONFIRMAR: "Em conferência",
+  A_CONFIRMAR: "Ainda em confirmação",
   ESTIMATIVA: "Estimativa oficial, ainda não definitiva",
 };

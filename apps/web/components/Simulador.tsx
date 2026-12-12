@@ -2,7 +2,7 @@
 
 import { receitaAnualDeMedia, simularRegimes, type ResultadoDoSimulador } from "@cnpjtec/motor-regras";
 import { baseDeRegras, buscarRegra } from "@cnpjtec/regras";
-import { textoDaPendencia, rotuloDoStatus } from "@cnpjtec/conteudo";
+import { textoDaPendencia, situacaoDaRegra } from "@cnpjtec/conteudo";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { lerValor, mostrarValor } from "@/lib/dinheiro";
@@ -217,8 +217,7 @@ function Comparacao({ r }: { r: ResultadoDoSimulador }) {
               <li key={id} id={`regra-${id}`}>
                 <p><strong>Regra {id}.</strong> {x.regra}</p>
                 <p className="fonte">
-                  Fonte: {x.fonte}. {rotuloDoStatus[x.status] ?? x.status}.
-                  {x.conferencia !== "OFICIAL" && x.conferencia !== "SEM_NORMA" ? " Em conferência pelo contador." : ""}
+                  Fonte: {x.fonte}. {situacaoDaRegra(id)}
                 </p>
               </li>
             );

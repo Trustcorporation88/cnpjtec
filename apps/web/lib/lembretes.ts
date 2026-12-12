@@ -19,6 +19,8 @@ export interface Lembrete {
 }
 
 const DATA = /^(\d{4})-(\d{2})-(\d{2})$/;
+/** Dia do mês em que vence a guia do MEI (regra R32). Usado nos lembretes e no painel do mês. */
+export const DIA_DO_DAS = 20;
 const RODAPE = "Para não receber mais, mande *parar lembretes*.";
 
 /**
@@ -35,12 +37,12 @@ export function lembretesDoDia(a: Assinante, hoje: string, site: string): Lembre
   const lista: Lembrete[] = [];
 
   // DAS: vence no dia 20 (regra R32). Aviso a partir do dia 15, uma vez por mês.
-  if (a.das && dia >= 15 && dia <= 20) {
+  if (a.das && dia >= 15 && dia <= DIA_DO_DAS) {
     const competencia = mes === 1 ? `dezembro de ${ano - 1}` : `${MESES[mes - 2]} de ${ano}`;
     lista.push({
       chave: `das:${ano}-${String(mes).padStart(2, "0")}`,
       texto: [
-        `*Lembrete do ProContador:* a guia do MEI (DAS) de ${competencia} vence no dia 20/${String(mes).padStart(2, "0")}.`,
+        `*Lembrete do ProContador:* a guia do MEI (DAS) de ${competencia} vence no dia ${DIA_DO_DAS}/${String(mes).padStart(2, "0")}.`,
         "",
         "Mande *2* aqui para eu consultar o que está pago e o que está em aberto, ou gere a guia de graça no PGMEI. (regra R32)",
         "",

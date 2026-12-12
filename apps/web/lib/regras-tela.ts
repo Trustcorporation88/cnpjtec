@@ -1,4 +1,4 @@
-import { rotuloDoStatus } from "@cnpjtec/conteudo";
+import { rotuloDaRegra, situacaoDaRegra } from "@cnpjtec/conteudo";
 import { buscarRegra } from "@cnpjtec/regras";
 
 export interface RegraNaTela {
@@ -7,6 +7,7 @@ export interface RegraNaTela {
   fonte: string;
   rotuloDoStatus: string;
   emRevisao: boolean;
+  situacao: string;
 }
 
 /** Prepara as regras citadas numa página para a lista "De onde tiramos isso". */
@@ -17,8 +18,9 @@ export function citar(ids: string[]): RegraNaTela[] {
       id: r.id,
       regra: r.regra,
       fonte: r.fonte,
-      rotuloDoStatus: rotuloDoStatus[r.status] ?? r.status,
+      rotuloDoStatus: rotuloDaRegra(r.id),
       emRevisao: r.conferencia !== "OFICIAL" && r.conferencia !== "SEM_NORMA",
+      situacao: situacaoDaRegra(r.id),
     };
   });
 }
