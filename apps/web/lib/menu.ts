@@ -19,6 +19,7 @@ export const GRUPOS_DO_MENU = [
       { href: "/das", texto: "Guia do MEI (DAS)" },
       { href: "/declaracao", texto: "Declaração anual do MEI" },
       { href: "/nota-de-servico", texto: "Códigos da nota de serviço" },
+      { href: "/pagar-pj", texto: "Vou pagar um PJ" },
       { href: "/cofre", texto: "Cofre de notas" },
     ],
   },

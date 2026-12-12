@@ -48,6 +48,19 @@ export interface ParametrosDoMotor {
   issMei: { valor: DecimalTexto; regra: string };
   simplesNacional?: Record<string, Partial<Record<"I" | "III", TabelaDoSimples>>> | undefined;
   profissional?: ParametrosDoProfissional | undefined;
+  retencoes?: ParametrosDasRetencoes | undefined;
+}
+
+/** Retenções de quem paga uma empresa por serviço. */
+export interface ParametrosDasRetencoes {
+  irrfProfissional: { valor: DecimalTexto; regra: string };
+  irrfLimpezaSeguranca: { valor: DecimalTexto; regra: string };
+  irrfDispensaAte: { valor: DecimalTexto; regra: string };
+  /** Chave é o ano em que a alíquota passa a valer. */
+  contribuicoesFederais: Record<string, { valor: DecimalTexto; tributos: string; regra: string; codigo?: string | undefined }>;
+  contribuicoesDispensaAte: { valor: DecimalTexto; regra: string };
+  inssCessao: { valor: DecimalTexto; regra: string };
+  cppMei: { valor: DecimalTexto; regra: string };
 }
 
 type ParametroComRegra = { valor: DecimalTexto; regra: string };

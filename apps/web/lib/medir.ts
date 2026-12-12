@@ -10,7 +10,8 @@ export type Evento =
   | "declaracao_impressa"
   | "conta_criada"
   | "codigos_consultados"
-  | "profissao_consultada";
+  | "profissao_consultada"
+  | "pagamento_pj_calculado";
 
 export const CHAVE_DO_ACEITE = "procontador.medicao.v1";
 

@@ -1,6 +1,6 @@
 {
-  "versao": "0.11.0",
-  "atualizadoEm": "2026-12-10",
+  "versao": "0.12.0",
+  "atualizadoEm": "2026-12-12",
   "parametros": {
     "limiteMeiAnual": {
       "2026": {
@@ -299,6 +299,45 @@
           "fonte": "Decreto Municipal 19.180/2025 (tabela do ISSQN de 2026, Anexo II, Tabela I) e Lei Municipal 7.138/2018"
         }
       ]
+    },
+    "retencoes": {
+      "irrfProfissional": {
+        "valor": "0.015",
+        "regra": "R58"
+      },
+      "irrfLimpezaSeguranca": {
+        "valor": "0.01",
+        "regra": "R58"
+      },
+      "irrfDispensaAte": {
+        "valor": "10.00",
+        "regra": "R58"
+      },
+      "contribuicoesFederais": {
+        "2026": {
+          "valor": "0.0465",
+          "tributos": "CSLL, Cofins e PIS/Pasep",
+          "codigo": "5952",
+          "regra": "R59"
+        },
+        "2027": {
+          "valor": "0.01",
+          "tributos": "CSLL",
+          "regra": "R60"
+        }
+      },
+      "contribuicoesDispensaAte": {
+        "valor": "10.00",
+        "regra": "R59"
+      },
+      "inssCessao": {
+        "valor": "0.11",
+        "regra": "R62"
+      },
+      "cppMei": {
+        "valor": "0.20",
+        "regra": "R63"
+      }
     }
   },
   "regras": [
@@ -1025,6 +1064,119 @@
       "vigenciaInicio": "2026-01-01",
       "vigenciaFim": null,
       "fonte": "Decreto Municipal 19.180, de 29/12/2025 (tabela do ISSQN de 2026); Lei Municipal 7.138/2018, Anexo I",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R58",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "A empresa que paga outra empresa por serviço profissional (advocacia, contabilidade, engenharia, arquitetura, consultoria, auditoria, programação, análise de sistemas, medicina, odontologia, psicologia e as demais profissões da lista do regulamento) retém 1,5% de imposto de renda. Em limpeza, conservação, segurança, vigilância e locação de mão de obra, retém 1%. O imposto é devido no pagamento ou no crédito, o que vier primeiro, vence no último dia útil do segundo decêndio do mês seguinte e vai no código 1708. Retenção de até R$ 10 é dispensada.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "Decreto 9.580/2018 (RIR), arts. 714 e 716; Lei 7.450/1985, art. 52; Decreto-Lei 2.462/1988, art. 3º; Lei 9.430/1996, art. 67; Lei 11.196/2005, art. 70, I, e; Mafon 2023 da Receita, código 1708",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA",
+      "observacao": "Bases legais e código conferidos no índice do Mafon 2023 (Receita Federal). Alíquotas e lista de profissões lidas em fonte secundária."
+    },
+    {
+      "id": "R59",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "Até 31/12/2026, a empresa que paga outra empresa por limpeza, conservação, manutenção, segurança, vigilância, transporte de valores, locação de mão de obra, assessoria creditícia e mercadológica, gestão de crédito, administração de contas a pagar e a receber e serviços profissionais retém 4,65%: 1% de CSLL, 3% de Cofins e 0,65% de PIS/Pasep. O valor vence no último dia útil do segundo decêndio do mês seguinte ao pagamento, no código 5952. Retenção de até R$ 10 é dispensada.",
+      "vigenciaInicio": null,
+      "vigenciaFim": "2026-12-31",
+      "fonte": "Lei 10.833/2003, arts. 30, 31 e 35 (redação da Lei 13.137/2015)",
+      "status": "EM_VIGOR",
+      "conferencia": "OFICIAL"
+    },
+    {
+      "id": "R60",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "A partir de 1º/01/2027, com o fim do PIS/Pasep e da Cofins, a retenção dessas duas contribuições acaba e fica só a CSLL de 1%, nos mesmos serviços e com o mesmo prazo.",
+      "vigenciaInicio": "2027-01-01",
+      "vigenciaFim": null,
+      "fonte": "LC 214/2025, arts. 509 e 544; Lei 10.833/2003, arts. 30 e 31",
+      "status": "EFEITO_FUTURO",
+      "conferencia": "SECUNDARIA",
+      "observacao": "O texto compilado da Lei 10.833 no Planalto traz a remissão à LC 214 com produção de efeitos pelo art. 544; a nova redação dos arts. 30 e 31 foi lida em consolidação de terceiros. O código de recolhimento da CSLL retida a partir de 2027 ainda não foi conferido."
+    },
+    {
+      "id": "R61",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "Empresa do Simples Nacional, inclusive o MEI, não sofre retenção de imposto de renda nem dos 4,65% sobre o que fatura. Quem contrata e é do Simples não retém os 4,65% (nem a CSLL a partir de 2027), mas retém o imposto de renda quando paga empresa fora do Simples.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "IN RFB 765/2007, arts. 1º e 3º; IN SRF 459/2004, art. 3º, II; Lei 10.833/2003, art. 30, § 2º; Solução de Consulta Cosit 263/2017",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA",
+      "observacao": "A dispensa do art. 30, § 2º, foi conferida no Planalto. A retenção de imposto de renda por quem é do Simples foi lida em fonte secundária, e a do MEI que contrata não foi conferida."
+    },
+    {
+      "id": "R62",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "Quem contrata serviço feito por cessão de mão de obra ou empreitada (limpeza, conservação, zeladoria, vigilância, segurança, empreitada de mão de obra, trabalho temporário e os outros do regulamento) retém 11% do valor bruto da nota para o INSS e recolhe até o dia 20 do mês seguinte ao da emissão da nota, ou no dia útil anterior. Empresa do Simples só sofre essa retenção nas atividades do Anexo IV, e o MEI não sofre.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "Lei 8.212/1991, art. 31 (redação da Lei 11.941/2009); LC 123/2006, art. 18, § 5º-C; IN RFB 2.110/2022",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R63",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "Quem contrata MEI para hidráulica, eletricidade, pintura, alvenaria, carpintaria ou manutenção e reparo de veículos paga a contribuição patronal de 20% ao INSS sobre o valor do serviço e cumpre as obrigações de quem contrata autônomo. Nada é descontado do MEI. Nos outros serviços do MEI, quem contrata não paga essa contribuição.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "LC 123/2006, art. 18-B; Lei 8.212/1991, art. 22, III",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA",
+      "observacao": "A base dos 20% quando a nota inclui material ainda precisa ser conferida pelo contador."
+    },
+    {
+      "id": "R64",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "O ISS retido depende da cidade. A lei complementar do ISS manda o tomador reter em alguns serviços, como obras, limpeza e vigilância, e cada prefeitura pode exigir retenção em outros. A conta do app não calcula o ISS.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "LC 116/2003, art. 6º; lei de cada município",
+      "status": "EM_VIGOR",
+      "conferencia": "SECUNDARIA"
+    },
+    {
+      "id": "R65",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "Quem retém imposto de renda, contribuições ou INSS informa as retenções na EFD-Reinf (eventos da série R-4000 para imposto de renda e contribuições, R-2010 para o INSS) e as confessa na DCTFWeb, que gera a guia do INSS.",
+      "vigenciaInicio": null,
+      "vigenciaFim": null,
+      "fonte": "Manuais da EFD-Reinf e da DCTFWeb (Receita Federal)",
+      "status": "EM_VIGOR",
+      "conferencia": "NAO_CONFERIDA",
+      "observacao": "Eventos e prazos ainda não conferidos nos manuais; o contador confirma antes de publicar."
+    },
+    {
+      "id": "R66",
+      "trilhas": [
+        "TODAS"
+      ],
+      "regra": "Desde 1º/11/2026, a microempresa e a empresa de pequeno porte do Simples Nacional emitem a nota de serviço no Emissor Nacional da NFS-e.",
+      "vigenciaInicio": "2026-11-01",
+      "vigenciaFim": null,
+      "fonte": "Resolução CGSN 191/2026",
       "status": "EM_VIGOR",
       "conferencia": "SECUNDARIA"
     }

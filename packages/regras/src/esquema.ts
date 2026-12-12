@@ -129,6 +129,34 @@ export const Parametros = z
       })
       .strict()
       .optional(),
+    /**
+     * Retenções de quem paga uma empresa por serviço: imposto de renda, contribuições federais
+     * (por ano de início de vigência) e INSS.
+     */
+    retencoes: z
+      .object({
+        irrfProfissional: Parametro,
+        irrfLimpezaSeguranca: Parametro,
+        irrfDispensaAte: Parametro,
+        /** Chave é o ano em que a alíquota passa a valer; vale até o ano da chave seguinte. */
+        contribuicoesFederais: z.record(
+          z.string().regex(/^\d{4}$/),
+          z
+            .object({
+              valor: DecimalTexto,
+              /** Quais contribuições a alíquota soma, como aparece na tela. */
+              tributos: z.string().min(3),
+              codigo: z.string().regex(/^\d{4}$/).optional(),
+              regra: z.string().regex(/^R\d{2}$/),
+            })
+            .strict(),
+        ),
+        contribuicoesDispensaAte: Parametro,
+        inssCessao: Parametro,
+        cppMei: Parametro,
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
