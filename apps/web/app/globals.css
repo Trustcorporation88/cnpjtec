@@ -1960,8 +1960,29 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
   margin: 1.5rem 0 0.5rem;
 }
 
-.campo-busca > span:first-child {
+.campo-busca > span:first-child,
+.campo-busca > label {
   font-weight: 700;
+}
+
+.campo-busca-linha {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.campo-busca-linha input {
+  flex: 1;
+  min-width: 0;
+}
+
+.campo-busca-linha .botao {
+  flex: none;
+  margin: 0;
+}
+
+.resultado-mei-area {
+  scroll-margin-top: 6rem;
 }
 
 .campo-busca input {
@@ -2260,4 +2281,54 @@ li[data-estoura="true"][data-estimado="true"] .enchimento {
 
 .proximos-passos .lista a {
   font-weight: 500;
+}
+
+/* Pode ser MEI: resposta em destaque e orientação para abrir. */
+.veredito-mei-sim {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: -1.1rem -1.25rem 1rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 0 5px 0 0;
+  background: #0a6b36;
+  color: #fff;
+  font-family: var(--placa);
+  font-size: 1.9rem;
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.1;
+}
+
+.resultado-mei-sim {
+  border-width: 2px;
+  border-left-width: 6px;
+  border-color: #0a6b36;
+}
+
+.como-abrir-mei {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd6ca;
+}
+
+.como-abrir-mei-titulo {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.passos-mei {
+  margin: 0 0 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.passos-mei li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.2rem;
+}
+
+.passos-mei li::marker {
+  color: var(--marca-verde);
+  font-weight: 800;
 }
