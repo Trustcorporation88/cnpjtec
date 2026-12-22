@@ -1,6 +1,6 @@
 {
-  "versao": "0.12.0",
-  "atualizadoEm": "2026-12-12",
+  "versao": "0.12.1",
+  "atualizadoEm": "2026-12-22",
   "parametros": {
     "limiteMeiAnual": {
       "2026": {
@@ -989,8 +989,8 @@
       "regra": "Em 2027 a CBS é cobrada a 10,4% (alíquota de referência de 10,5% fixada pelo Senado, menos 0,1 ponto da transição) e o IBS a 0,1%, antes das reduções por tipo de serviço.",
       "vigenciaInicio": "2027-01-01",
       "vigenciaFim": "2027-12-31",
-      "fonte": "LC 214/2025, arts. 344, 347 e 349; Projeto de Resolução do Senado 76/2026, aprovado em 9/12/2026 e à espera de promulgação",
-      "status": "A_CONFIRMAR",
+      "fonte": "LC 214/2025, arts. 344, 347 e 349; Resolução do Senado Federal 61/2026, art. 1º (DOU de 11/12/2026)",
+      "status": "EFEITO_FUTURO",
       "conferencia": "SECUNDARIA"
     },
     {
